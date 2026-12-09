@@ -1,6 +1,6 @@
 {
   "name": "@mapmira/mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Model Context Protocol server for the Mapmira map API: snap GPS traces to roads, road attributes and speed limits, routing, geocoding and static map images.",
   "mcpName": "com.mapmira/mapmira",
   "private": false,
