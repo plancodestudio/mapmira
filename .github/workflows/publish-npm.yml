@@ -1,0 +1,36 @@
+# npm `@mapmira/client` and `@mapmira/mcp`, by trusted publishing (OIDC, no token; provenance is added
+# by npm). Each package trusts this workflow file on npmjs.com (package settings, Trusted publishing).
+# Runs on a tag js-v<version>; publishes only versions that are not on npm yet.
+name: Publish npm
+on:
+  push:
+    tags: ["js-v*"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+      - run: npm install -g npm@latest
+      - name: "@mapmira/client"
+        working-directory: packages/client-js
+        run: |
+          npm ci && npm test
+          v=$(node -p "require('./package.json').version")
+          if npm view "@mapmira/client@$v" version >/dev/null 2>&1; then echo "client $v is on npm"; else npm publish --access public; fi
+      - name: "@mapmira/mcp"
+        working-directory: packages/mcp-server
+        run: |
+          client=$(node -p "require('../client-js/package.json').version")
+          npm pkg set "dependencies.@mapmira/client=^$client"
+          npm install && npm test
+          v=$(node -p "require('./package.json').version")
+          if npm view "@mapmira/mcp@$v" version >/dev/null 2>&1; then echo "mcp $v is on npm"; else npm publish --access public; fi

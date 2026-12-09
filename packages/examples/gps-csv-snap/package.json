@@ -1,0 +1,18 @@
+{
+  "name": "mapmira-example-gps-csv-snap",
+  "version": "0.1.0",
+  "description": "Snap a CSV of GPS points to roads with Mapmira and write the matched line as GeoJSON.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node index.mjs sample.csv matched.geojson",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@mapmira/client": "file:../../client-js"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,2724 @@
+{
+  "contractVersion": "5.5.0",
+  "operations": {
+    "snapToRoads": {
+      "method": "POST",
+      "path": "/roads/v1/snap",
+      "status": 200,
+      "mediaType": "application/json",
+      "request": {
+        "points": [
+          {
+            "location": [
+              151.081834,
+              -33.847671
+            ],
+            "at": "2026-11-03T21:28:00Z"
+          },
+          {
+            "location": [
+              151.08225,
+              -33.847604
+            ],
+            "at": "2026-11-03T21:28:04Z"
+          },
+          {
+            "location": [
+              151.083244,
+              -33.847714
+            ],
+            "at": "2026-11-03T21:28:12Z"
+          },
+          {
+            "location": [
+              151.083961,
+              -33.847769
+            ],
+            "at": "2026-11-03T21:28:19Z"
+          }
+        ]
+      },
+      "params": null,
+      "response": {
+        "data": {
+          "countryCode": "AU",
+          "matchedRatio": 1,
+          "lengthMeters": 205,
+          "tracepoints": [
+            {
+              "status": "matched",
+              "location": [
+                151.081834,
+                -33.847671
+              ],
+              "distanceMeters": 0,
+              "roadName": null
+            },
+            {
+              "status": "matched",
+              "location": [
+                151.08225,
+                -33.847604
+              ],
+              "distanceMeters": 0.1,
+              "roadName": "Victoria Avenue"
+            },
+            {
+              "status": "matched",
+              "location": [
+                151.083243,
+                -33.847714
+              ],
+              "distanceMeters": 0,
+              "roadName": "Victoria Avenue"
+            },
+            {
+              "status": "matched",
+              "location": [
+                151.083961,
+                -33.847769
+              ],
+              "distanceMeters": 0.1,
+              "roadName": "Victoria Avenue"
+            }
+          ],
+          "geometry": "lv{p_Asuhd_H_DuAIqAu@kAxAmQd@oEn@wIn@aKPsCpD_hA",
+          "dataVersion": {
+            "roads": "2026-11-01",
+            "addresses": null,
+            "rules": null
+          },
+          "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+          "warnings": []
+        }
+      }
+    },
+    "getNearestRoads": {
+      "method": "POST",
+      "path": "/roads/v1/nearest",
+      "status": 200,
+      "mediaType": "application/json",
+      "request": {
+        "points": [
+          {
+            "location": [
+              151.083244,
+              -33.847714
+            ],
+            "at": "2026-11-03T21:30:00Z",
+            "headingDegrees": 95
+          }
+        ]
+      },
+      "params": null,
+      "response": {
+        "data": {
+          "results": [
+            {
+              "status": "found",
+              "road": {
+                "location": [
+                  151.083243,
+                  -33.847714
+                ],
+                "distanceMeters": 0,
+                "headingDegrees": 95,
+                "isHeadingMatched": true,
+                "isAmbiguous": false,
+                "name": "Victoria Avenue",
+                "names": [
+                  "Victoria Avenue"
+                ],
+                "roadClass": "residential",
+                "roadUse": "road",
+                "speedLimitKilometersPerHour": 50,
+                "isSpeedUnlimited": false,
+                "speedLimitUnit": "kmh",
+                "isTunnel": false,
+                "isBridge": false,
+                "isToll": false,
+                "isRoundabout": false,
+                "osmWayId": 236531526,
+                "countryCode": "AU",
+                "rules": {
+                  "conditionalSpeedLimit": {
+                    "speedLimitKilometersPerHour": 40,
+                    "condition": "40 @ (Mo-Fr 08:00-09:30,14:30-16:00; PH off; SH off)"
+                  },
+                  "maxHeightMeters": null,
+                  "maxWeightTonnes": null,
+                  "hgvAccess": null
+                }
+              }
+            }
+          ],
+          "dataVersion": {
+            "roads": "2026-11-01",
+            "addresses": null,
+            "rules": "2026-11-01"
+          },
+          "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+          "warnings": []
+        }
+      }
+    },
+    "getTraceAttributes": {
+      "method": "POST",
+      "path": "/roads/v1/trace-attributes",
+      "status": 200,
+      "mediaType": "application/json",
+      "request": {
+        "points": [
+          {
+            "location": [
+              151.081834,
+              -33.847671
+            ],
+            "at": "2026-11-03T21:28:00Z"
+          },
+          {
+            "location": [
+              151.08225,
+              -33.847604
+            ],
+            "at": "2026-11-03T21:28:04Z"
+          },
+          {
+            "location": [
+              151.083244,
+              -33.847714
+            ],
+            "at": "2026-11-03T21:28:12Z"
+          },
+          {
+            "location": [
+              151.083961,
+              -33.847769
+            ],
+            "at": "2026-11-03T21:28:19Z"
+          },
+          {
+            "location": [
+              151.084857,
+              -33.847847
+            ],
+            "at": "2026-11-03T21:28:27Z"
+          }
+        ]
+      },
+      "params": null,
+      "response": {
+        "data": {
+          "countryCode": "AU",
+          "summary": {
+            "lengthMeters": 288,
+            "matchedRatio": 1,
+            "dominantRoadClass": "residential",
+            "roadNames": [
+              "Victoria Street",
+              "Victoria Avenue"
+            ],
+            "speedLimitMinKilometersPerHour": 10,
+            "speedLimitMaxKilometersPerHour": 50,
+            "hasTunnel": false,
+            "hasBridge": false,
+            "hasRoundabout": false,
+            "hasToll": false,
+            "maxHeightMeters": 2.5,
+            "maxWeightTonnes": null
+          },
+          "segments": [
+            {
+              "name": null,
+              "names": [],
+              "roadClass": "unclassified",
+              "roadUse": "road",
+              "speedLimitKilometersPerHour": null,
+              "isSpeedUnlimited": false,
+              "speedLimitUnit": "kmh",
+              "isTunnel": false,
+              "isBridge": false,
+              "isToll": false,
+              "isRoundabout": false,
+              "lengthMeters": 10,
+              "osmWayIds": [
+                224371215
+              ],
+              "coordinateRange": [
+                0,
+                1
+              ],
+              "rules": null
+            },
+            {
+              "name": "Victoria Street",
+              "names": [
+                "Victoria Street"
+              ],
+              "roadClass": "unclassified",
+              "roadUse": "road",
+              "speedLimitKilometersPerHour": 10,
+              "isSpeedUnlimited": false,
+              "speedLimitUnit": "kmh",
+              "isTunnel": false,
+              "isBridge": false,
+              "isToll": false,
+              "isRoundabout": false,
+              "lengthMeters": 8,
+              "osmWayIds": [
+                236531527
+              ],
+              "coordinateRange": [
+                1,
+                3
+              ],
+              "rules": null
+            },
+            {
+              "name": "Victoria Avenue",
+              "names": [
+                "Victoria Avenue"
+              ],
+              "roadClass": "unclassified",
+              "roadUse": "road",
+              "speedLimitKilometersPerHour": 10,
+              "isSpeedUnlimited": false,
+              "speedLimitUnit": "kmh",
+              "isTunnel": false,
+              "isBridge": false,
+              "isToll": false,
+              "isRoundabout": false,
+              "lengthMeters": 28,
+              "osmWayIds": [
+                25021632
+              ],
+              "coordinateRange": [
+                3,
+                4
+              ],
+              "rules": {
+                "conditionalSpeedLimit": null,
+                "maxHeightMeters": 2.5,
+                "maxWeightTonnes": null,
+                "hgvAccess": null
+              }
+            },
+            {
+              "name": "Victoria Avenue",
+              "names": [
+                "Victoria Avenue"
+              ],
+              "roadClass": "unclassified",
+              "roadUse": "road",
+              "speedLimitKilometersPerHour": 10,
+              "isSpeedUnlimited": false,
+              "speedLimitUnit": "kmh",
+              "isTunnel": true,
+              "isBridge": false,
+              "isToll": false,
+              "isRoundabout": false,
+              "lengthMeters": 26,
+              "osmWayIds": [
+                1189132402
+              ],
+              "coordinateRange": [
+                4,
+                6
+              ],
+              "rules": {
+                "conditionalSpeedLimit": null,
+                "maxHeightMeters": 2.5,
+                "maxWeightTonnes": null,
+                "hgvAccess": null
+              }
+            },
+            {
+              "name": "Victoria Avenue",
+              "names": [
+                "Victoria Avenue"
+              ],
+              "roadClass": "residential",
+              "roadUse": "road",
+              "speedLimitKilometersPerHour": 10,
+              "isSpeedUnlimited": false,
+              "speedLimitUnit": "kmh",
+              "isTunnel": false,
+              "isBridge": false,
+              "isToll": false,
+              "isRoundabout": false,
+              "lengthMeters": 25,
+              "osmWayIds": [
+                1189132401
+              ],
+              "coordinateRange": [
+                6,
+                8
+              ],
+              "rules": {
+                "conditionalSpeedLimit": null,
+                "maxHeightMeters": 2.5,
+                "maxWeightTonnes": null,
+                "hgvAccess": null
+              }
+            },
+            {
+              "name": "Victoria Avenue",
+              "names": [
+                "Victoria Avenue"
+              ],
+              "roadClass": "residential",
+              "roadUse": "road",
+              "speedLimitKilometersPerHour": 50,
+              "isSpeedUnlimited": false,
+              "speedLimitUnit": "kmh",
+              "isTunnel": false,
+              "isBridge": false,
+              "isToll": false,
+              "isRoundabout": false,
+              "lengthMeters": 118,
+              "osmWayIds": [
+                236531526
+              ],
+              "coordinateRange": [
+                8,
+                11
+              ],
+              "rules": {
+                "conditionalSpeedLimit": {
+                  "speedLimitKilometersPerHour": 40,
+                  "condition": "40 @ (Mo-Fr 08:00-09:30,14:30-16:00; PH off; SH off)"
+                },
+                "maxHeightMeters": null,
+                "maxWeightTonnes": null,
+                "hgvAccess": null
+              }
+            },
+            {
+              "name": "Victoria Avenue",
+              "names": [
+                "Victoria Avenue"
+              ],
+              "roadClass": "residential",
+              "roadUse": "road",
+              "speedLimitKilometersPerHour": null,
+              "isSpeedUnlimited": false,
+              "speedLimitUnit": "kmh",
+              "isTunnel": false,
+              "isBridge": false,
+              "isToll": false,
+              "isRoundabout": false,
+              "lengthMeters": 73,
+              "osmWayIds": [
+                406694321
+              ],
+              "coordinateRange": [
+                11,
+                14
+              ],
+              "rules": null
+            }
+          ],
+          "tracepoints": [
+            {
+              "status": "matched",
+              "location": [
+                151.081834,
+                -33.847671
+              ],
+              "distanceMeters": 0,
+              "segmentIndex": 0
+            },
+            {
+              "status": "matched",
+              "location": [
+                151.08225,
+                -33.847604
+              ],
+              "distanceMeters": 0.1,
+              "segmentIndex": 2
+            },
+            {
+              "status": "matched",
+              "location": [
+                151.083243,
+                -33.847714
+              ],
+              "distanceMeters": 0,
+              "segmentIndex": 5
+            },
+            {
+              "status": "matched",
+              "location": [
+                151.083961,
+                -33.847769
+              ],
+              "distanceMeters": 0.1,
+              "segmentIndex": 5
+            },
+            {
+              "status": "matched",
+              "location": [
+                151.084856,
+                -33.847847
+              ],
+              "distanceMeters": 0.1,
+              "segmentIndex": 6
+            }
+          ],
+          "geometry": "lv{p_Asuhd_H_DuAIqAu@kAxAmQd@oEn@wIn@aKPsCpD_hAByAHaCDgCFeA`Csi@",
+          "tunnels": [
+            {
+              "lengthMeters": 26,
+              "coordinateRange": [
+                4,
+                6
+              ]
+            }
+          ],
+          "dataVersion": {
+            "roads": "2026-11-01",
+            "addresses": null,
+            "rules": "2026-11-01"
+          },
+          "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+          "warnings": []
+        }
+      }
+    },
+    "computeRoute": {
+      "method": "POST",
+      "path": "/routing/v1/routes",
+      "status": 200,
+      "mediaType": "application/json",
+      "request": {
+        "waypoints": [
+          [
+            151.081834,
+            -33.847671
+          ],
+          [
+            151.084857,
+            -33.847847
+          ]
+        ]
+      },
+      "params": null,
+      "response": {
+        "data": {
+          "routes": [
+            {
+              "distanceMeters": 288,
+              "durationSeconds": 80,
+              "hasToll": false,
+              "hasHighway": false,
+              "hasFerry": false,
+              "geometry": "lv{p_Asuhd_H_DuAIqA`K{iCFeA`Csi@",
+              "legs": [
+                {
+                  "distanceMeters": 288,
+                  "durationSeconds": 80
+                }
+              ]
+            }
+          ],
+          "dataVersion": {
+            "roads": "2026-11-01",
+            "addresses": null,
+            "rules": null
+          },
+          "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+          "warnings": []
+        }
+      }
+    },
+    "computeRouteMatrix": {
+      "method": "POST",
+      "path": "/routing/v1/matrix",
+      "status": 200,
+      "mediaType": "application/json",
+      "request": {
+        "origins": [
+          [
+            151.2093,
+            -33.8688
+          ],
+          [
+            151.2153,
+            -33.8568
+          ]
+        ],
+        "destinations": [
+          [
+            151.1753,
+            -33.9399
+          ],
+          [
+            151.2743,
+            -33.8915
+          ]
+        ]
+      },
+      "params": null,
+      "response": {
+        "data": {
+          "rows": [
+            [
+              {
+                "distanceMeters": 16188,
+                "durationSeconds": 1029
+              },
+              {
+                "distanceMeters": 8684,
+                "durationSeconds": 631
+              }
+            ],
+            [
+              {
+                "distanceMeters": 16329,
+                "durationSeconds": 1087
+              },
+              {
+                "distanceMeters": 9694,
+                "durationSeconds": 731
+              }
+            ]
+          ],
+          "dataVersion": {
+            "roads": "2026-11-01",
+            "addresses": null,
+            "rules": null
+          },
+          "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+          "warnings": []
+        }
+      }
+    },
+    "computeIsochrones": {
+      "method": "POST",
+      "path": "/routing/v1/isochrones",
+      "status": 200,
+      "mediaType": "application/json",
+      "request": {
+        "location": [
+          151.2093,
+          -33.8688
+        ],
+        "contoursMinutes": [
+          5
+        ]
+      },
+      "params": null,
+      "response": {
+        "data": {
+          "contours": [
+            {
+              "contourMinutes": 5,
+              "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      151.2113,
+                      -33.833613
+                    ],
+                    [
+                      151.209106,
+                      -33.838606
+                    ],
+                    [
+                      151.2083,
+                      -33.839103
+                    ],
+                    [
+                      151.2063,
+                      -33.837964
+                    ],
+                    [
+                      151.211999,
+                      -33.841799
+                    ],
+                    [
+                      151.211164,
+                      -33.840799
+                    ],
+                    [
+                      151.211981,
+                      -33.833799
+                    ],
+                    [
+                      151.2113,
+                      -33.833613
+                    ]
+                  ]
+                ]
+              }
+            }
+          ],
+          "dataVersion": {
+            "roads": "2026-11-01",
+            "addresses": null,
+            "rules": null
+          },
+          "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+          "warnings": []
+        }
+      }
+    },
+    "optimizeRoute": {
+      "method": "POST",
+      "path": "/routing/v1/optimized-routes",
+      "status": 200,
+      "mediaType": "application/json",
+      "request": {
+        "waypoints": [
+          [
+            151.2093,
+            -33.8688
+          ],
+          [
+            151.2743,
+            -33.8915
+          ],
+          [
+            151.2153,
+            -33.8568
+          ],
+          [
+            151.1753,
+            -33.9399
+          ]
+        ]
+      },
+      "params": null,
+      "response": {
+        "data": {
+          "waypointOrder": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "route": {
+            "distanceMeters": 28153,
+            "durationSeconds": 2248,
+            "hasToll": false,
+            "hasHighway": true,
+            "hasFerry": false,
+            "geometry": "~ler_Aoqal_HlAaQJqAdwgCvsiAvCN??",
+            "legs": [
+              {
+                "distanceMeters": 1811,
+                "durationSeconds": 227
+              },
+              {
+                "distanceMeters": 9693,
+                "durationSeconds": 731
+              },
+              {
+                "distanceMeters": 16648,
+                "durationSeconds": 1290
+              }
+            ]
+          },
+          "dataVersion": {
+            "roads": "2026-11-01",
+            "addresses": null,
+            "rules": null
+          },
+          "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+          "warnings": []
+        }
+      }
+    },
+    "reverseGeocodeByQuery": {
+      "method": "GET",
+      "path": "/search/v1/reverse",
+      "status": 200,
+      "mediaType": "application/json",
+      "request": null,
+      "params": {},
+      "response": {
+        "data": {
+          "results": [
+            {
+              "status": "found",
+              "address": {
+                "label": "5 Avenue Anatole France, Paris, Île-de-France, 75007",
+                "name": "Madame Brasserie",
+                "houseNumber": "5",
+                "street": "Avenue Anatole France",
+                "district": "Paris",
+                "city": "Paris",
+                "state": "Île-de-France",
+                "postcode": "75007",
+                "country": "France",
+                "countryCode": "FR",
+                "type": "house",
+                "category": "amenity:fast_food",
+                "location": [
+                  2.294576,
+                  48.858448
+                ],
+                "distanceMeters": 7.7
+              }
+            }
+          ],
+          "dataVersion": {
+            "roads": null,
+            "addresses": "2026-10-31",
+            "rules": null
+          },
+          "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+          "warnings": []
+        }
+      }
+    },
+    "reverseGeocode": {
+      "method": "POST",
+      "path": "/search/v1/reverse",
+      "status": 200,
+      "mediaType": "application/json",
+      "request": {
+        "points": [
+          [
+            2.2945,
+            48.8584
+          ],
+          [
+            151.2153,
+            -33.8568
+          ]
+        ],
+        "language": "en"
+      },
+      "params": null,
+      "response": {
+        "data": {
+          "results": [
+            {
+              "status": "found",
+              "address": {
+                "label": "5 Avenue Anatole France, Paris, Île-de-France, 75007",
+                "name": "Madame Brasserie",
+                "houseNumber": "5",
+                "street": "Avenue Anatole France",
+                "district": "Paris",
+                "city": "Paris",
+                "state": "Île-de-France",
+                "postcode": "75007",
+                "country": "France",
+                "countryCode": "FR",
+                "type": "house",
+                "category": "amenity:fast_food",
+                "location": [
+                  2.294576,
+                  48.858448
+                ],
+                "distanceMeters": 7.7
+              }
+            },
+            {
+              "status": "found",
+              "address": {
+                "label": "Northern Broadwalk, Sydney, New South Wales, 2000",
+                "name": "Joan Sutherland Theatre",
+                "houseNumber": null,
+                "street": "Northern Broadwalk",
+                "district": "Sydney",
+                "city": "Sydney",
+                "state": "New South Wales",
+                "postcode": "2000",
+                "country": "Australia",
+                "countryCode": "AU",
+                "type": "house",
+                "category": "amenity:theatre",
+                "location": [
+                  151.215545,
+                  -33.856908
+                ],
+                "distanceMeters": 25.6
+              }
+            }
+          ],
+          "dataVersion": {
+            "roads": null,
+            "addresses": "2026-10-31",
+            "rules": null
+          },
+          "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+          "warnings": []
+        }
+      }
+    },
+    "searchNearbyPlacesByQuery": {
+      "method": "GET",
+      "path": "/search/v1/nearby",
+      "status": 200,
+      "mediaType": "application/json",
+      "request": null,
+      "params": {},
+      "response": {
+        "data": {
+          "places": [
+            {
+              "name": "Mobil",
+              "category": "fuel",
+              "location": [
+                -73.997875,
+                40.755976
+              ],
+              "distanceMeters": 1066,
+              "address": {
+                "label": "466 10th Avenue, Manhattan, New York, 10018",
+                "name": null,
+                "houseNumber": "466",
+                "street": "10th Avenue",
+                "district": "Manhattan",
+                "city": "New York",
+                "state": "New York",
+                "postcode": "10018",
+                "country": "United States",
+                "countryCode": "US",
+                "type": "house",
+                "category": "amenity:fuel",
+                "location": [
+                  -73.997875,
+                  40.755976
+                ],
+                "distanceMeters": 1066.3
+              }
+            }
+          ],
+          "dataVersion": {
+            "roads": null,
+            "addresses": "2026-10-31",
+            "rules": null
+          },
+          "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+          "warnings": []
+        }
+      }
+    },
+    "searchNearbyPlaces": {
+      "method": "POST",
+      "path": "/search/v1/nearby",
+      "status": 200,
+      "mediaType": "application/json",
+      "request": {
+        "location": [
+          -73.9855,
+          40.758
+        ],
+        "category": "fuel",
+        "limit": 2
+      },
+      "params": null,
+      "response": {
+        "data": {
+          "places": [
+            {
+              "name": "Mobil",
+              "category": "fuel",
+              "location": [
+                -73.997875,
+                40.755976
+              ],
+              "distanceMeters": 1066,
+              "address": {
+                "label": "466 10th Avenue, Manhattan, New York, 10018",
+                "name": null,
+                "houseNumber": "466",
+                "street": "10th Avenue",
+                "district": "Manhattan",
+                "city": "New York",
+                "state": "New York",
+                "postcode": "10018",
+                "country": "United States",
+                "countryCode": "US",
+                "type": "house",
+                "category": "amenity:fuel",
+                "location": [
+                  -73.997875,
+                  40.755976
+                ],
+                "distanceMeters": 1066.3
+              }
+            },
+            {
+              "name": "Mobil",
+              "category": "fuel",
+              "location": [
+                -73.993988,
+                40.766253
+              ],
+              "distanceMeters": 1163,
+              "address": {
+                "label": "718 11th Avenue, Manhattan, New York, 10036",
+                "name": null,
+                "houseNumber": "718",
+                "street": "11th Avenue",
+                "district": "Manhattan",
+                "city": "New York",
+                "state": "New York",
+                "postcode": "10036",
+                "country": "United States",
+                "countryCode": "US",
+                "type": "house",
+                "category": "amenity:fuel",
+                "location": [
+                  -73.993988,
+                  40.766253
+                ],
+                "distanceMeters": 1163.2
+              }
+            }
+          ],
+          "dataVersion": {
+            "roads": null,
+            "addresses": "2026-10-31",
+            "rules": null
+          },
+          "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+          "warnings": []
+        }
+      }
+    },
+    "autocomplete": {
+      "method": "GET",
+      "path": "/search/v1/autocomplete",
+      "status": 200,
+      "mediaType": "application/json",
+      "request": null,
+      "params": {},
+      "response": {
+        "data": {
+          "suggestions": [
+            {
+              "placeId": "osm:n240109189@52.517037,13.38886",
+              "label": "Berlin, 10117, Germany",
+              "name": "Berlin",
+              "houseNumber": null,
+              "street": null,
+              "district": null,
+              "city": null,
+              "state": "Berlin",
+              "postcode": "10117",
+              "country": "Germany",
+              "countryCode": "DE",
+              "type": "city",
+              "category": "place:city",
+              "location": [
+                13.38886,
+                52.517037
+              ],
+              "distanceMeters": 1140.7,
+              "mainText": "Berlin",
+              "secondaryText": "10117, Germany",
+              "bbox": [
+                13.088345,
+                52.338245,
+                13.761161,
+                52.675509
+              ],
+              "language": "en",
+              "confidence": "high",
+              "matchType": "exact",
+              "highlights": {
+                "label": [
+                  {
+                    "start": 0,
+                    "end": 4
+                  }
+                ],
+                "mainText": [
+                  {
+                    "start": 0,
+                    "end": 4
+                  }
+                ],
+                "secondaryText": []
+              }
+            },
+            {
+              "placeId": "osm:w24839591@52.519079,13.401015",
+              "label": "Berliner Dom, 1 Am Lustgarten, Mitte, Berlin, 10178, Germany",
+              "name": "Berliner Dom",
+              "houseNumber": "1",
+              "street": "Am Lustgarten",
+              "district": "Mitte",
+              "city": "Berlin",
+              "state": "Berlin",
+              "postcode": "10178",
+              "country": "Germany",
+              "countryCode": "DE",
+              "type": "house",
+              "category": "amenity:place_of_worship",
+              "location": [
+                13.401015,
+                52.519079
+              ],
+              "distanceMeters": 288.5,
+              "mainText": "Berliner Dom",
+              "secondaryText": "1 Am Lustgarten, Mitte, Berlin, 10178, Germany",
+              "bbox": null,
+              "language": "en",
+              "confidence": "high",
+              "matchType": "exact",
+              "highlights": {
+                "label": [
+                  {
+                    "start": 0,
+                    "end": 4
+                  },
+                  {
+                    "start": 38,
+                    "end": 42
+                  }
+                ],
+                "mainText": [
+                  {
+                    "start": 0,
+                    "end": 4
+                  }
+                ],
+                "secondaryText": [
+                  {
+                    "start": 24,
+                    "end": 28
+                  }
+                ]
+              }
+            }
+          ],
+          "dataVersion": {
+            "roads": null,
+            "addresses": "2026-10-31",
+            "rules": null
+          },
+          "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+          "warnings": []
+        }
+      }
+    },
+    "geocode": {
+      "method": "GET",
+      "path": "/search/v1/geocode",
+      "status": 200,
+      "mediaType": "application/json",
+      "request": null,
+      "params": {},
+      "response": {
+        "data": {
+          "results": [
+            {
+              "placeId": "osm:n3624455301@52.51709,13.391203",
+              "label": "5 Unter den Linden, Mitte, Berlin, 10117, Germany",
+              "name": null,
+              "houseNumber": "5",
+              "street": "Unter den Linden",
+              "district": "Mitte",
+              "city": "Berlin",
+              "state": "Berlin",
+              "postcode": "10117",
+              "country": "Germany",
+              "countryCode": "DE",
+              "type": "house",
+              "category": "place:house",
+              "location": [
+                13.391203,
+                52.51709
+              ],
+              "distanceMeters": null,
+              "mainText": "5 Unter den Linden",
+              "secondaryText": "Mitte, Berlin, 10117, Germany",
+              "bbox": null,
+              "language": "en",
+              "confidence": "exact",
+              "matchType": "exact",
+              "highlights": {
+                "label": [
+                  {
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "start": 2,
+                    "end": 7
+                  },
+                  {
+                    "start": 8,
+                    "end": 11
+                  },
+                  {
+                    "start": 12,
+                    "end": 18
+                  },
+                  {
+                    "start": 27,
+                    "end": 33
+                  }
+                ],
+                "mainText": [
+                  {
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "start": 2,
+                    "end": 7
+                  },
+                  {
+                    "start": 8,
+                    "end": 11
+                  },
+                  {
+                    "start": 12,
+                    "end": 18
+                  }
+                ],
+                "secondaryText": [
+                  {
+                    "start": 7,
+                    "end": 13
+                  }
+                ]
+              }
+            },
+            {
+              "placeId": "osm:w4067555@52.516665,13.38813",
+              "label": "Unter den Linden, Mitte, Berlin, 10117, Germany",
+              "name": null,
+              "houseNumber": null,
+              "street": "Unter den Linden",
+              "district": "Mitte",
+              "city": "Berlin",
+              "state": "Berlin",
+              "postcode": "10117",
+              "country": "Germany",
+              "countryCode": "DE",
+              "type": "street",
+              "category": "highway:primary",
+              "location": [
+                13.38813,
+                52.516665
+              ],
+              "distanceMeters": null,
+              "mainText": "Unter den Linden",
+              "secondaryText": "Mitte, Berlin, 10117, Germany",
+              "bbox": null,
+              "language": "en",
+              "confidence": "medium",
+              "matchType": "fallback",
+              "highlights": {
+                "label": [
+                  {
+                    "start": 0,
+                    "end": 5
+                  },
+                  {
+                    "start": 6,
+                    "end": 9
+                  },
+                  {
+                    "start": 10,
+                    "end": 16
+                  },
+                  {
+                    "start": 25,
+                    "end": 31
+                  }
+                ],
+                "mainText": [
+                  {
+                    "start": 0,
+                    "end": 5
+                  },
+                  {
+                    "start": 6,
+                    "end": 9
+                  },
+                  {
+                    "start": 10,
+                    "end": 16
+                  }
+                ],
+                "secondaryText": [
+                  {
+                    "start": 7,
+                    "end": 13
+                  }
+                ]
+              }
+            }
+          ],
+          "dataVersion": {
+            "roads": null,
+            "addresses": "2026-10-31",
+            "rules": null
+          },
+          "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+          "warnings": []
+        }
+      }
+    },
+    "getPlace": {
+      "method": "GET",
+      "path": "/search/v1/places/{placeId}",
+      "status": 200,
+      "mediaType": "application/json",
+      "request": null,
+      "params": {
+        "placeId": "osm:n240109189@52.517037,13.38886"
+      },
+      "response": {
+        "data": {
+          "place": {
+            "placeId": "osm:n240109189@52.517037,13.38886",
+            "label": "Berlin, 10117, Germany",
+            "name": "Berlin",
+            "houseNumber": null,
+            "street": null,
+            "district": null,
+            "city": null,
+            "state": "Berlin",
+            "postcode": "10117",
+            "country": "Germany",
+            "countryCode": "DE",
+            "type": "city",
+            "category": "place:city",
+            "location": [
+              13.38886,
+              52.517037
+            ],
+            "distanceMeters": null,
+            "mainText": "Berlin",
+            "secondaryText": "10117, Germany",
+            "bbox": [
+              13.088345,
+              52.338245,
+              13.761161,
+              52.675509
+            ],
+            "language": "en",
+            "osm": {
+              "type": "node",
+              "id": 240109189,
+              "key": "place",
+              "value": "city"
+            }
+          },
+          "dataVersion": {
+            "roads": null,
+            "addresses": "2026-10-31",
+            "rules": null
+          },
+          "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+          "warnings": []
+        }
+      }
+    },
+    "getStatus": {
+      "method": "GET",
+      "path": "/status/v1",
+      "status": 200,
+      "mediaType": "application/json",
+      "request": null,
+      "params": null,
+      "response": {
+        "data": {
+          "status": "ok",
+          "apiVersion": "5.5.0",
+          "datasets": {
+            "roads": {
+              "date": "2026-11-08",
+              "isUpdating": false,
+              "excludedAreas": [
+                "CN",
+                "KP",
+                "IR",
+                "SY",
+                "CU",
+                "UA-43"
+              ]
+            },
+            "addresses": {
+              "date": "2026-10-31"
+            },
+            "rules": {
+              "date": "2026-11-08",
+              "countries": [
+                "AE",
+                "AL",
+                "AR",
+                "AT",
+                "AU",
+                "BA",
+                "BE",
+                "BG",
+                "BH",
+                "BN",
+                "BR",
+                "CA",
+                "CH",
+                "CL",
+                "CO",
+                "CR",
+                "CY",
+                "CZ",
+                "DE",
+                "DK",
+                "EC",
+                "EE",
+                "EG",
+                "ES",
+                "FI",
+                "FR",
+                "GB",
+                "GE",
+                "GH",
+                "GR",
+                "GT",
+                "HK",
+                "HR",
+                "HU",
+                "ID",
+                "IE",
+                "IL",
+                "IN",
+                "IS",
+                "IT",
+                "JO",
+                "JP",
+                "KE",
+                "KH",
+                "KR",
+                "KW",
+                "KZ",
+                "LK",
+                "LT",
+                "LU",
+                "LV",
+                "MA",
+                "MD",
+                "ME",
+                "MK",
+                "MN",
+                "MO",
+                "MT",
+                "MX",
+                "MY",
+                "NG",
+                "NL",
+                "NO",
+                "NZ",
+                "OM",
+                "PA",
+                "PE",
+                "PH",
+                "PL",
+                "PS",
+                "PT",
+                "QA",
+                "RO",
+                "RS",
+                "RU",
+                "SA",
+                "SE",
+                "SG",
+                "SI",
+                "SK",
+                "SM",
+                "TH",
+                "TR",
+                "TW",
+                "UA",
+                "US",
+                "UY",
+                "VA",
+                "VN",
+                "ZA"
+              ]
+            }
+          },
+          "dataVersion": {
+            "roads": "2026-11-08",
+            "addresses": "2026-10-31",
+            "rules": "2026-11-08"
+          },
+          "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+          "warnings": []
+        }
+      }
+    },
+    "renderStaticMap": {
+      "method": "POST",
+      "path": "/maps/v1/static",
+      "status": 200,
+      "mediaType": "image/png",
+      "request": {
+        "format": "webp",
+        "scale": 2,
+        "style": "standard-light",
+        "width": 960,
+        "height": 600,
+        "bbox": [
+          13.306586,
+          52.460586,
+          13.468754,
+          52.519918
+        ],
+        "padding": [
+          64,
+          44,
+          36,
+          44
+        ],
+        "paths": [
+          {
+            "polyline": "a~iccBm~ekXCg@eDup@q@gNwEa_AsFchAy@ePmEk|@jDoLn@kBzMy`@~@_Cj@yAvAoDnBb@x@Pp@NpK|C~FDbH~CrAj@bEjBzEpCjAh@z@ZvNjFvh@lRfA`@tCdAbDnAfZ`LdDnAnLrExAj@ZJfAb@hDnAvFhBjA^t@TxAd@`IdCpY`J~@X|C`A`DbAhSfGtNhEvM~DfA\\dCt@`Ct@vAb@lA^lJxClDhAxHbCtMdErDjAjH~BND~B|C|CrAfDzA`@Rr@\\~Ax@`ClAdFfCdBz@hCpAx@ZhBn@fN`G\\JvA`@dAVzZtIrEnAfCx@zLdDlA`@vAf@rBp@tBv@~Al@f@NnEtAzDvA|m@hUxCdAtCpAfd@nQvClAzCpA`z@f^nF|B|EdApEQt@MbA]rAi@tBy@hHcDhCkA`Ac@`@SlCqApD_B`GsBhGkAhDa@hAIlHIdDVf@DjM`AfFp@`HlBtMdFbw@fa@|DlI|KlJnElD`LpJnJ|EvAj@dHrBrJ~@|IApH_ApDw@vF_BrI}DbF_ExI{IfNaPns@w`Av{@ksAvh@e|@|N{VvEcL~HuQxJyS`DuJfEgU~Sgf@~V{u@t@{BzJk^pMwg@`Ncp@rGg_@|E_ZnC}Q|BiQlGui@lCmZ|BgY~Bo_@pBw^bA}Xb@mO`CixADec@H}kB`@caFWozCEeX}@up@gBmk@uAsZ]wHaG{z@oIslAiHwnAaGwbBw@g_@g@sR]{`@Uej@W}r@@sZXiX`@kQt@qPtAcUdBkTpAwLhAeJxAsKtAoJlB{KpBkKnBqHv@yChDaNbDyKlCqIxCyHdHcOjIcPxI_NdJmMjI{Jn]ma@dL}M~KwNt[ke@jLoSrGgMjUef@vKuXjOkb@lNug@`Mkl@nGed@zEma@jD}h@r@gTf@_TAk{@y@ka@uBa_@oA_QgB}TyQ_cBmCyZgAoQ_@mK_Aeb@Jo`@rAw^|Ae\\nCmX|Dc[vDmV|EgWxFkW`\\oaA~a@akAlVwq@tUqr@~Vgt@xIyZhCaMvDkQlEaX`B{LzBuT|Y}kCxFsl@zDci@fEku@vC}v@jBum@f@sNpF}dCjB}hCdBafCxCe|BhAwn@dBkl@jAgYpBw`@hCu^lEkd@lCaVhG{d@zD_VtCcP~WgmA~Oyh@~wA}iExIyYnK{^lPaq@dN{l@bTiiA`Iqc@|FuZnGsZlHsZtJ_YxJsSbLySlTm[`Q{R~OoPxRmTlKeMxOqT~OwZzNab@lHuYnGmZ~Ew\\nEi]nKg_An@wKRmBzPk}AxGer@dGcs@vDqe@tFm~@~Dw}@bBgi@b@sUbAavAQ_e@kBsd@q@iJeCy\\iKgp@{Mgx@s@yG}Dw^qBwb@_Aw\\Ok^d@c^jDkn@pC}m@Lyq@eCa~@}Rm}BcFml@{NswF}Gs|AcEiz@uKggBq@_JsGecAyBab@qBsh@{@{b@U_lASqeA{@ofAsAiw@mBuk@cCac@wAyVeB{TkKmhAi@gGuBiTuPaeBp@gG{AsOi@gH_@wF]}HY}IImBM{GI{HGcKAuIEuVE{FMwKUaLWmJa@iLi@sKiAkQi@oHq@eIeA}JoAmKqAyJyAyJgByKoAeHcAoFuByJ{BqJ{ByIsDuMmCyIuAkEqEkMeHgQqBsJyCmG}FiLiFsJyGsKqDuFyFeI{C}DgDaE{NgOuRuR{P{M}IsFw[sPuVwIcgAmZmMkCsSkEcYyHoUmGw^{Mqd@oSqPqIuJuFqb@wVoj@k^aUaKuUgJqd@qKmGoAiVsCag@yAuWvAug@hF{i@jNiSrHsT~Ies@ne@iWbPqYbRqSnK{N`GyNrDkMpBqMt@}M?eMo@}i@qGui@wIyd@uF}QuAgTCcGT{Gl@_PlDcW~G}PfGuN~HoR|NsZ|ZuVvS{MrIoSpJoQ`HsX|EqSjAuWgD}b@}@_f@aCuMeCkMwCgMgEcL_FeG}C_Ag@cAi@gDeBeBYgBYcBHiBb@kNlTe@t@_D|E}BdEaMjVmBrDeAnCwCvG{C_FaByCk@aAkS_[yMaSiFqIcFgIcA_BaAeBw@qAcAcB_DiFc@o@uPmVeNcSeDiEqNyQ_EqFyAmBg@m@{KkNid@}k@}NuRoCkCiDuDsDcF_kAu{AoJgLmNkM{LcMkDmCcBcAsCw@eDCiG}CaAe@gN_I{EwBoFqB{HsE}EuCuBoAmJyHaEgCiBiAkFmCqEoBwHkC}Bu@kDkAqAa@oJ{CcA[aIiCsHyBm@QiA]kCu@}E{AiA_@oYeJgDcAqGsBwMeEmIiCw@OiAG}AAyHf@cNbA}Gh@_AFqIn@{ABoAKcAWkFiBmIuCyBcAgAy@eAgAUYc@i@}@aBq@uAq@sBNqHUmCGsB?mBJ_DlCm[dFgl@`@kEl@yG",
+            "precision": 6,
+            "strokeColor": "#1b78b5",
+            "strokeWidth": 6
+          }
+        ],
+        "markers": [
+          {
+            "location": [
+              13.3074,
+              52.4999
+            ],
+            "size": "large",
+            "color": "#14171b",
+            "label": "A"
+          },
+          {
+            "location": [
+              13.4688,
+              52.5024
+            ],
+            "size": "large",
+            "color": "#1b78b5",
+            "label": "B"
+          }
+        ]
+      },
+      "params": null,
+      "response": null
+    },
+    "renderStaticMapByQuery": {
+      "method": "GET",
+      "path": "/maps/v1/static",
+      "status": 200,
+      "mediaType": "image/png",
+      "request": null,
+      "params": {
+        "style": "standard-light",
+        "bbox": "13.306586,52.460586,13.468754,52.519918",
+        "padding": "64,44,36,44",
+        "width": 960,
+        "height": 600,
+        "scale": 2,
+        "format": "webp",
+        "marker": "size:large|color:14171b|label:A|13.3074,52.4999",
+        "path": "color:1b78b5|width:6|enc:a~iccBm~ekXCg@eDup@q@gNwEa_AsFchAy@ePmEk|@jDoLn@kBzMy`@~@_Cj@yAvAoDnBb@x@Pp@NpK|C~FDbH~CrAj@bEjBzEpCjAh@z@ZvNjFvh@lRfA`@tCdAbDnAfZ`LdDnAnLrExAj@ZJfAb@hDnAvFhBjA^t@TxAd@`IdCpY`J~@X|C`A`DbAhSfGtNhEvM~DfA\\dCt@`Ct@vAb@lA^lJxClDhAxHbCtMdErDjAjH~BND~B|C|CrAfDzA`@Rr@\\~Ax@`ClAdFfCdBz@hCpAx@ZhBn@fN`G\\JvA`@dAVzZtIrEnAfCx@zLdDlA`@vAf@rBp@tBv@~Al@f@NnEtAzDvA|m@hUxCdAtCpAfd@nQvClAzCpA`z@f^nF|B|EdApEQt@MbA]rAi@tBy@hHcDhCkA`Ac@`@SlCqApD_B`GsBhGkAhDa@hAIlHIdDVf@DjM`AfFp@`HlBtMdFbw@fa@|DlI|KlJnElD`LpJnJ|EvAj@dHrBrJ~@|IApH_ApDw@vF_BrI}DbF_ExI{IfNaPns@w`Av{@ksAvh@e|@|N{VvEcL~HuQxJyS`DuJfEgU~Sgf@~V{u@t@{BzJk^pMwg@`Ncp@rGg_@|E_ZnC}Q|BiQlGui@lCmZ|BgY~Bo_@pBw^bA}Xb@mO`CixADec@H}kB`@caFWozCEeX}@up@gBmk@uAsZ]wHaG{z@oIslAiHwnAaGwbBw@g_@g@sR]{`@Uej@W}r@@sZXiX`@kQt@qPtAcUdBkTpAwLhAeJxAsKtAoJlB{KpBkKnBqHv@yChDaNbDyKlCqIxCyHdHcOjIcPxI_NdJmMjI{Jn]ma@dL}M~KwNt[ke@jLoSrGgMjUef@vKuXjOkb@lNug@`Mkl@nGed@zEma@jD}h@r@gTf@_TAk{@y@ka@uBa_@oA_QgB}TyQ_cBmCyZgAoQ_@mK_Aeb@Jo`@rAw^|Ae\\nCmX|Dc[vDmV|EgWxFkW`\\oaA~a@akAlVwq@tUqr@~Vgt@xIyZhCaMvDkQlEaX`B{LzBuT|Y}kCxFsl@zDci@fEku@vC}v@jBum@f@sNpF}dCjB}hCdBafCxCe|BhAwn@dBkl@jAgYpBw`@hCu^lEkd@lCaVhG{d@zD_VtCcP~WgmA~Oyh@~wA}iExIyYnK{^lPaq@dN{l@bTiiA`Iqc@|FuZnGsZlHsZtJ_YxJsSbLySlTm[`Q{R~OoPxRmTlKeMxOqT~OwZzNab@lHuYnGmZ~Ew\\nEi]nKg_An@wKRmBzPk}AxGer@dGcs@vDqe@tFm~@~Dw}@bBgi@b@sUbAavAQ_e@kBsd@q@iJeCy\\iKgp@{Mgx@s@yG}Dw^qBwb@_Aw\\Ok^d@c^jDkn@pC}m@Lyq@eCa~@}Rm}BcFml@{NswF}Gs|AcEiz@uKggBq@_JsGecAyBab@qBsh@{@{b@U_lASqeA{@ofAsAiw@mBuk@cCac@wAyVeB{TkKmhAi@gGuBiTuPaeBp@gG{AsOi@gH_@wF]}HY}IImBM{GI{HGcKAuIEuVE{FMwKUaLWmJa@iLi@sKiAkQi@oHq@eIeA}JoAmKqAyJyAyJgByKoAeHcAoFuByJ{BqJ{ByIsDuMmCyIuAkEqEkMeHgQqBsJyCmG}FiLiFsJyGsKqDuFyFeI{C}DgDaE{NgOuRuR{P{M}IsFw[sPuVwIcgAmZmMkCsSkEcYyHoUmGw^{Mqd@oSqPqIuJuFqb@wVoj@k^aUaKuUgJqd@qKmGoAiVsCag@yAuWvAug@hF{i@jNiSrHsT~Ies@ne@iWbPqYbRqSnK{N`GyNrDkMpBqMt@}M?eMo@}i@qGui@wIyd@uF}QuAgTCcGT{Gl@_PlDcW~G}PfGuN~HoR|NsZ|ZuVvS{MrIoSpJoQ`HsX|EqSjAuWgD}b@}@_f@aCuMeCkMwCgMgEcL_FeG}C_Ag@cAi@gDeBeBYgBYcBHiBb@kNlTe@t@_D|E}BdEaMjVmBrDeAnCwCvG{C_FaByCk@aAkS_[yMaSiFqIcFgIcA_BaAeBw@qAcAcB_DiFc@o@uPmVeNcSeDiEqNyQ_EqFyAmBg@m@{KkNid@}k@}NuRoCkCiDuDsDcF_kAu{AoJgLmNkM{LcMkDmCcBcAsCw@eDCiG}CaAe@gN_I{EwBoFqB{HsE}EuCuBoAmJyHaEgCiBiAkFmCqEoBwHkC}Bu@kDkAqAa@oJ{CcA[aIiCsHyBm@QiA]kCu@}E{AiA_@oYeJgDcAqGsBwMeEmIiCw@OiAG}AAyHf@cNbA}Gh@_AFqIn@{ABoAKcAWkFiBmIuCyBcAgAy@eAgAUYc@i@}@aBq@uAq@sBNqHUmCGsB?mBJ_DlCm[dFgl@`@kEl@yG"
+      },
+      "response": null
+    },
+    "createUpload": {
+      "method": "POST",
+      "path": "/roads/v1/uploads",
+      "status": 201,
+      "mediaType": "application/json",
+      "request": null,
+      "params": null,
+      "response": {
+        "data": {
+          "uploadId": "upl_e907dcac192b60733a50dcb3",
+          "uploadUrl": "https://mapmira-api-dev-jobsbucket5eadc5ca-plwuinxb7c7j.s3.ap-northeast-2.amazonaws.com/uploads/5xp27be6il/upl_e907dcac192b60733a50dcb3.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=…&X-Amz-Date=20261119T082341Z&X-Amz-Expires=900&X-Amz-Security-Token=…&X-Amz-Signature=…&X-Amz-SignedHeaders=host&x-amz-checksum-crc32=AAAAAA%3D%3D&x-amz-sdk-checksum-algorithm=CRC32&x-id=PutObject",
+          "method": "PUT",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "maxBytes": 104857600,
+          "expiresAt": "2026-11-19T08:38:41Z"
+        }
+      }
+    },
+    "createSnapJob": {
+      "method": "POST",
+      "path": "/roads/v1/jobs/snap",
+      "status": 202,
+      "mediaType": "application/json",
+      "request": {
+        "traces": [
+          {
+            "id": "drive-1",
+            "points": [
+              {
+                "location": [
+                  13.330427,
+                  52.513062
+                ],
+                "at": "2026-11-16T08:15:00Z"
+              },
+              {
+                "location": [
+                  13.330677,
+                  52.513074
+                ],
+                "at": "2026-11-16T08:15:01Z"
+              },
+              {
+                "location": [
+                  13.330968,
+                  52.513077
+                ],
+                "at": "2026-11-16T08:15:02Z"
+              },
+              {
+                "location": [
+                  13.331156,
+                  52.513111
+                ],
+                "at": "2026-11-16T08:15:03Z"
+              },
+              {
+                "location": [
+                  13.331334,
+                  52.513122
+                ],
+                "at": "2026-11-16T08:15:04Z"
+              },
+              {
+                "location": [
+                  13.331565,
+                  52.513126
+                ],
+                "at": "2026-11-16T08:15:05Z"
+              },
+              {
+                "location": [
+                  13.331735,
+                  52.513142
+                ],
+                "at": "2026-11-16T08:15:06Z"
+              },
+              {
+                "location": [
+                  13.332002,
+                  52.51317
+                ],
+                "at": "2026-11-16T08:15:07Z"
+              },
+              {
+                "location": [
+                  13.332235,
+                  52.513176
+                ],
+                "at": "2026-11-16T08:15:08Z"
+              },
+              {
+                "location": [
+                  13.332479,
+                  52.513184
+                ],
+                "at": "2026-11-16T08:15:09Z"
+              },
+              {
+                "location": [
+                  13.332726,
+                  52.513197
+                ],
+                "at": "2026-11-16T08:15:10Z"
+              },
+              {
+                "location": [
+                  13.332929,
+                  52.513208
+                ],
+                "at": "2026-11-16T08:15:11Z"
+              },
+              {
+                "location": [
+                  13.33312,
+                  52.513214
+                ],
+                "at": "2026-11-16T08:15:12Z"
+              },
+              {
+                "location": [
+                  13.333366,
+                  52.51324
+                ],
+                "at": "2026-11-16T08:15:13Z"
+              },
+              {
+                "location": [
+                  13.333588,
+                  52.513241
+                ],
+                "at": "2026-11-16T08:15:14Z"
+              },
+              {
+                "location": [
+                  13.333833,
+                  52.513244
+                ],
+                "at": "2026-11-16T08:15:15Z"
+              },
+              {
+                "location": [
+                  13.33402,
+                  52.513261
+                ],
+                "at": "2026-11-16T08:15:16Z"
+              },
+              {
+                "location": [
+                  13.334188,
+                  52.513241
+                ],
+                "at": "2026-11-16T08:15:17Z"
+              },
+              {
+                "location": [
+                  13.334481,
+                  52.513261
+                ],
+                "at": "2026-11-16T08:15:18Z"
+              },
+              {
+                "location": [
+                  13.334667,
+                  52.513269
+                ],
+                "at": "2026-11-16T08:15:19Z"
+              },
+              {
+                "location": [
+                  13.334868,
+                  52.513281
+                ],
+                "at": "2026-11-16T08:15:20Z"
+              },
+              {
+                "location": [
+                  13.335107,
+                  52.513298
+                ],
+                "at": "2026-11-16T08:15:21Z"
+              },
+              {
+                "location": [
+                  13.335326,
+                  52.513363
+                ],
+                "at": "2026-11-16T08:15:22Z"
+              },
+              {
+                "location": [
+                  13.335501,
+                  52.513349
+                ],
+                "at": "2026-11-16T08:15:23Z"
+              }
+            ]
+          },
+          {
+            "id": "drive-2",
+            "points": [
+              {
+                "location": [
+                  13.344362,
+                  52.513948
+                ],
+                "at": "2026-11-16T08:16:02Z"
+              },
+              {
+                "location": [
+                  13.344558,
+                  52.513977
+                ],
+                "at": "2026-11-16T08:16:03Z"
+              },
+              {
+                "location": [
+                  13.344771,
+                  52.514028
+                ],
+                "at": "2026-11-16T08:16:04Z"
+              },
+              {
+                "location": [
+                  13.344959,
+                  52.514087
+                ],
+                "at": "2026-11-16T08:16:05Z"
+              },
+              {
+                "location": [
+                  13.345186,
+                  52.514165
+                ],
+                "at": "2026-11-16T08:16:06Z"
+              },
+              {
+                "location": [
+                  13.345375,
+                  52.514154
+                ],
+                "at": "2026-11-16T08:16:07Z"
+              },
+              {
+                "location": [
+                  13.345618,
+                  52.514139
+                ],
+                "at": "2026-11-16T08:16:08Z"
+              },
+              {
+                "location": [
+                  13.345814,
+                  52.514149
+                ],
+                "at": "2026-11-16T08:16:09Z"
+              },
+              {
+                "location": [
+                  13.346131,
+                  52.51419
+                ],
+                "at": "2026-11-16T08:16:10Z"
+              },
+              {
+                "location": [
+                  13.346289,
+                  52.514164
+                ],
+                "at": "2026-11-16T08:16:11Z"
+              },
+              {
+                "location": [
+                  13.346576,
+                  52.514148
+                ],
+                "at": "2026-11-16T08:16:12Z"
+              },
+              {
+                "location": [
+                  13.346851,
+                  52.514165
+                ],
+                "at": "2026-11-16T08:16:13Z"
+              }
+            ]
+          }
+        ]
+      },
+      "params": null,
+      "response": {
+        "data": {
+          "jobId": "job_7b9e0cc209d63c8cdbaf2c28",
+          "operation": "snap",
+          "status": "queued",
+          "createdAt": "2026-11-19T08:23:42Z",
+          "startedAt": null,
+          "finishedAt": null,
+          "expiresAt": "2026-11-26T08:23:42Z",
+          "traces": {
+            "total": 2,
+            "succeeded": 0,
+            "failed": 0
+          },
+          "points": 36,
+          "chunks": 0,
+          "result": null,
+          "problem": null
+        }
+      }
+    },
+    "createTraceAttributesJob": {
+      "method": "POST",
+      "path": "/roads/v1/jobs/trace-attributes",
+      "status": 202,
+      "mediaType": "application/json",
+      "request": {
+        "traces": [
+          {
+            "id": "drive-1",
+            "points": [
+              {
+                "location": [
+                  13.330427,
+                  52.513062
+                ],
+                "at": "2026-11-16T08:15:00Z"
+              },
+              {
+                "location": [
+                  13.330677,
+                  52.513074
+                ],
+                "at": "2026-11-16T08:15:01Z"
+              },
+              {
+                "location": [
+                  13.330968,
+                  52.513077
+                ],
+                "at": "2026-11-16T08:15:02Z"
+              },
+              {
+                "location": [
+                  13.331156,
+                  52.513111
+                ],
+                "at": "2026-11-16T08:15:03Z"
+              },
+              {
+                "location": [
+                  13.331334,
+                  52.513122
+                ],
+                "at": "2026-11-16T08:15:04Z"
+              },
+              {
+                "location": [
+                  13.331565,
+                  52.513126
+                ],
+                "at": "2026-11-16T08:15:05Z"
+              },
+              {
+                "location": [
+                  13.331735,
+                  52.513142
+                ],
+                "at": "2026-11-16T08:15:06Z"
+              },
+              {
+                "location": [
+                  13.332002,
+                  52.51317
+                ],
+                "at": "2026-11-16T08:15:07Z"
+              },
+              {
+                "location": [
+                  13.332235,
+                  52.513176
+                ],
+                "at": "2026-11-16T08:15:08Z"
+              },
+              {
+                "location": [
+                  13.332479,
+                  52.513184
+                ],
+                "at": "2026-11-16T08:15:09Z"
+              },
+              {
+                "location": [
+                  13.332726,
+                  52.513197
+                ],
+                "at": "2026-11-16T08:15:10Z"
+              },
+              {
+                "location": [
+                  13.332929,
+                  52.513208
+                ],
+                "at": "2026-11-16T08:15:11Z"
+              },
+              {
+                "location": [
+                  13.33312,
+                  52.513214
+                ],
+                "at": "2026-11-16T08:15:12Z"
+              },
+              {
+                "location": [
+                  13.333366,
+                  52.51324
+                ],
+                "at": "2026-11-16T08:15:13Z"
+              },
+              {
+                "location": [
+                  13.333588,
+                  52.513241
+                ],
+                "at": "2026-11-16T08:15:14Z"
+              },
+              {
+                "location": [
+                  13.333833,
+                  52.513244
+                ],
+                "at": "2026-11-16T08:15:15Z"
+              },
+              {
+                "location": [
+                  13.33402,
+                  52.513261
+                ],
+                "at": "2026-11-16T08:15:16Z"
+              },
+              {
+                "location": [
+                  13.334188,
+                  52.513241
+                ],
+                "at": "2026-11-16T08:15:17Z"
+              },
+              {
+                "location": [
+                  13.334481,
+                  52.513261
+                ],
+                "at": "2026-11-16T08:15:18Z"
+              },
+              {
+                "location": [
+                  13.334667,
+                  52.513269
+                ],
+                "at": "2026-11-16T08:15:19Z"
+              },
+              {
+                "location": [
+                  13.334868,
+                  52.513281
+                ],
+                "at": "2026-11-16T08:15:20Z"
+              },
+              {
+                "location": [
+                  13.335107,
+                  52.513298
+                ],
+                "at": "2026-11-16T08:15:21Z"
+              },
+              {
+                "location": [
+                  13.335326,
+                  52.513363
+                ],
+                "at": "2026-11-16T08:15:22Z"
+              },
+              {
+                "location": [
+                  13.335501,
+                  52.513349
+                ],
+                "at": "2026-11-16T08:15:23Z"
+              },
+              {
+                "location": [
+                  13.335719,
+                  52.513431
+                ],
+                "at": "2026-11-16T08:15:24Z"
+              },
+              {
+                "location": [
+                  13.33638,
+                  52.513483
+                ],
+                "at": "2026-11-16T08:15:27Z"
+              },
+              {
+                "location": [
+                  13.336616,
+                  52.513474
+                ],
+                "at": "2026-11-16T08:15:28Z"
+              },
+              {
+                "location": [
+                  13.336827,
+                  52.513496
+                ],
+                "at": "2026-11-16T08:15:29Z"
+              },
+              {
+                "location": [
+                  13.337081,
+                  52.513459
+                ],
+                "at": "2026-11-16T08:15:30Z"
+              },
+              {
+                "location": [
+                  13.337252,
+                  52.513508
+                ],
+                "at": "2026-11-16T08:15:31Z"
+              },
+              {
+                "location": [
+                  13.337533,
+                  52.513541
+                ],
+                "at": "2026-11-16T08:15:32Z"
+              },
+              {
+                "location": [
+                  13.337729,
+                  52.51357
+                ],
+                "at": "2026-11-16T08:15:33Z"
+              },
+              {
+                "location": [
+                  13.338009,
+                  52.513557
+                ],
+                "at": "2026-11-16T08:15:34Z"
+              },
+              {
+                "location": [
+                  13.33823,
+                  52.513627
+                ],
+                "at": "2026-11-16T08:15:35Z"
+              },
+              {
+                "location": [
+                  13.338483,
+                  52.513645
+                ],
+                "at": "2026-11-16T08:15:36Z"
+              },
+              {
+                "location": [
+                  13.338639,
+                  52.513655
+                ],
+                "at": "2026-11-16T08:15:37Z"
+              },
+              {
+                "location": [
+                  13.338877,
+                  52.513635
+                ],
+                "at": "2026-11-16T08:15:38Z"
+              },
+              {
+                "location": [
+                  13.339126,
+                  52.513575
+                ],
+                "at": "2026-11-16T08:15:39Z"
+              },
+              {
+                "location": [
+                  13.339437,
+                  52.513563
+                ],
+                "at": "2026-11-16T08:15:40Z"
+              },
+              {
+                "location": [
+                  13.339651,
+                  52.513625
+                ],
+                "at": "2026-11-16T08:15:41Z"
+              }
+            ]
+          }
+        ],
+        "geometry": {
+          "detail": "simplified"
+        }
+      },
+      "params": null,
+      "response": {
+        "data": {
+          "jobId": "job_686bb0d764aa7c3d046c566b",
+          "operation": "trace-attributes",
+          "status": "queued",
+          "createdAt": "2026-11-19T08:23:45Z",
+          "startedAt": null,
+          "finishedAt": null,
+          "expiresAt": "2026-11-26T08:23:45Z",
+          "traces": {
+            "total": 1,
+            "succeeded": 0,
+            "failed": 0
+          },
+          "points": 40,
+          "chunks": 0,
+          "result": null,
+          "problem": null
+        }
+      }
+    },
+    "getJob": {
+      "method": "GET",
+      "path": "/roads/v1/jobs/{jobId}",
+      "status": 200,
+      "mediaType": "application/json",
+      "request": null,
+      "params": {
+        "jobId": "job_7b9e0cc209d63c8cdbaf2c28"
+      },
+      "response": {
+        "data": {
+          "jobId": "job_7b9e0cc209d63c8cdbaf2c28",
+          "operation": "snap",
+          "status": "succeeded",
+          "createdAt": "2026-11-19T08:23:42Z",
+          "startedAt": "2026-11-19T08:23:42Z",
+          "finishedAt": "2026-11-19T08:23:43Z",
+          "expiresAt": "2026-11-26T08:23:42Z",
+          "traces": {
+            "failed": 0,
+            "succeeded": 2,
+            "total": 2
+          },
+          "points": 36,
+          "chunks": 2,
+          "result": {
+            "format": "application/x-ndjson",
+            "lines": 2,
+            "bytes": 4749,
+            "url": "https://mapmira-api-dev-jobsbucket5eadc5ca-plwuinxb7c7j.s3.ap-northeast-2.amazonaws.com/jobs/job_7b9e0cc209d63c8cdbaf2c28/result.ndjson?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=…&X-Amz-Date=20261119T082344Z&X-Amz-Expires=3599&X-Amz-Security-Token=…&X-Amz-Signature=…&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B+filename%3D%22job_7b9e0cc209d63c8cdbaf2c28.ndjson%22&x-amz-checksum-mode=ENABLED&x-id=GetObject",
+            "urlExpiresAt": "2026-11-19T09:23:44Z",
+            "inline": [
+              {
+                "id": "drive-1",
+                "status": "succeeded",
+                "points": 24,
+                "chunks": [
+                  {
+                    "pointRange": [
+                      0,
+                      23
+                    ],
+                    "data": {
+                      "countryCode": "DE",
+                      "matchedRatio": 1,
+                      "lengthMeters": 343,
+                      "tracepoints": [
+                        {
+                          "status": "matched",
+                          "location": [
+                            13.33042,
+                            52.513096
+                          ],
+                          "distanceMeters": 3.8,
+                          "roadName": "Straße des 17. Juni"
+                        },
+                        {
+                          "status": "matched",
+                          "location": [
+                            13.33067,
+                            52.513112
+                          ],
+                          "distanceMeters": 4.3,
+                          "roadName": "Straße des 17. Juni"
+                        },
+                        {
+                          "status": "matched",
+                          "location": [
+                            13.330958,
+                            52.51313
+                          ],
+                          "distanceMeters": 6,
+                          "roadName": "Straße des 17. Juni"
+                        },
+                        {
+                          "status": "matched",
+                          "location": [
+                            13.33115,
+                            52.513142
+                          ],
+                          "distanceMeters": 3.5,
+                          "roadName": "Straße des 17. Juni"
+                        },
+                        {
+                          "status": "matched",
+                          "location": [
+                            13.331329,
+                            52.513154
+                          ],
+                          "distanceMeters": 3.6,
+                          "roadName": "Straße des 17. Juni"
+                        },
+                        {
+                          "status": "matched",
+                          "location": [
+                            13.331558,
+                            52.513169
+                          ],
+                          "distanceMeters": 4.8,
+                          "roadName": "Straße des 17. Juni"
+                        },
+                        {
+                          "status": "matched",
+                          "location": [
+                            13.331723,
+                            52.513179
+                          ],
+                          "distanceMeters": 4.2,
+                          "roadName": "Straße des 17. Juni"
+                        },
+                        {
+                          "status": "matched",
+                          "location": [
+                            13.33199,
+                            52.513197
+                          ],
+                          "distanceMeters": 3.1,
+                          "roadName": "Straße des 17. Juni"
+                        },
+                        {
+                          "status": "matched",
+                          "location": [
+                            13.332228,
+                            52.513212
+                          ],
+                          "distanceMeters": 4.1,
+                          "roadName": "Straße des 17. Juni"
+                        },
+                        {
+                          "status": "matched",
+                          "location": [
+                            13.33247,
+                            52.513228
+                          ],
+                          "distanceMeters": 5,
+                          "roadName": "Straße des 17. Juni"
+                        },
+                        {
+                          "status": "matched",
+                          "location": [
+                            13.332717,
+                            52.513245
+                          ],
+                          "distanceMeters": 5.4,
+                          "roadName": "Straße des 17. Juni"
+                        },
+                        {
+                          "status": "matched",
+                          "location": [
+                            13.332919,
+                            52.513258
+                          ],
+                          "distanceMeters": 5.6,
+                          "roadName": "Straße des 17. Juni"
+                        },
+                        {
+                          "status": "matched",
+                          "location": [
+                            13.333109,
+                            52.513271
+                          ],
+                          "distanceMeters": 6.4,
+                          "roadName": "Straße des 17. Juni"
+                        },
+                        {
+                          "status": "matched",
+                          "location": [
+                            13.333357,
+                            52.513288
+                          ],
+                          "distanceMeters": 5.3,
+                          "roadName": "Straße des 17. Juni"
+                        },
+                        {
+                          "status": "matched",
+                          "location": [
+                            13.333576,
+                            52.513302
+                          ],
+                          "distanceMeters": 6.9,
+                          "roadName": "Straße des 17. Juni"
+                        },
+                        {
+                          "status": "matched",
+                          "location": [
+                            13.333819,
+                            52.513318
+                          ],
+                          "distanceMeters": 8.3,
+                          "roadName": "Straße des 17. Juni"
+                        },
+                        {
+                          "status": "matched",
+                          "location": [
+                            13.334007,
+                            52.513331
+                          ],
+                          "distanceMeters": 7.8,
+                          "roadName": "Straße des 17. Juni"
+                        },
+                        {
+                          "status": "matched",
+                          "location": [
+                            13.334169,
+                            52.513342
+                          ],
+                          "distanceMeters": 11.3,
+                          "roadName": "Straße des 17. Juni"
+                        },
+                        {
+                          "status": "matched",
+                          "location": [
+                            13.334462,
+                            52.513362
+                          ],
+                          "distanceMeters": 11.3,
+                          "roadName": "Straße des 17. Juni"
+                        },
+                        {
+                          "status": "matched",
+                          "location": [
+                            13.334647,
+                            52.513374
+                          ],
+                          "distanceMeters": 11.8,
+                          "roadName": "Straße des 17. Juni"
+                        },
+                        {
+                          "status": "matched",
+                          "location": [
+                            13.334848,
+                            52.513388
+                          ],
+                          "distanceMeters": 11.9,
+                          "roadName": "Straße des 17. Juni"
+                        },
+                        {
+                          "status": "matched",
+                          "location": [
+                            13.335088,
+                            52.513404
+                          ],
+                          "distanceMeters": 11.8,
+                          "roadName": "Straße des 17. Juni"
+                        },
+                        {
+                          "status": "matched",
+                          "location": [
+                            13.335315,
+                            52.513419
+                          ],
+                          "distanceMeters": 6.2,
+                          "roadName": "Straße des 17. Juni"
+                        },
+                        {
+                          "status": "matched",
+                          "location": [
+                            13.335484,
+                            52.51343
+                          ],
+                          "distanceMeters": 9.1,
+                          "roadName": "Straße des 17. Juni"
+                        }
+                      ],
+                      "geometry": "oscdcBi~rlXOeFaBko@CiASoHGwBGiCEcBEyAKoDCiAS}Ga@iOmG_}BeAg_@{Aoj@?I",
+                      "dataVersion": {
+                        "roads": "2026-11-17",
+                        "addresses": null,
+                        "rules": null
+                      },
+                      "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+                      "warnings": []
+                    }
+                  }
+                ],
+                "problem": null
+              },
+              {
+                "id": "drive-2",
+                "status": "succeeded",
+                "points": 12,
+                "chunks": [
+                  {
+                    "pointRange": [
+                      0,
+                      11
+                    ],
+                    "data": {
+                      "countryCode": "DE",
+                      "matchedRatio": 1,
+                      "lengthMeters": 169,
+                      "tracepoints": [
+                        {
+                          "status": "matched",
+                          "location": [
+                            13.344343,
+                            52.514046
+                          ],
+                          "distanceMeters": 10.9,
+                          "roadName": "Straße des 17. Juni"
+                        },
+                        {
+                          "status": "matched",
+                          "location": [
+                            13.344542,
+                            52.51406
+                          ],
+                          "distanceMeters": 9.2,
+                          "roadName": "Straße des 17. Juni"
+                        },
+                        {
+                          "status": "matched",
+                          "location": [
+                            13.344762,
+                            52.514075
+                          ],
+                          "distanceMeters": 5.2,
+                          "roadName": "Straße des 17. Juni"
+                        },
+                        {
+                          "status": "matched",
+                          "location": [
+                            13.344958,
+                            52.514088
+                          ],
+                          "distanceMeters": 0.1,
+                          "roadName": "Straße des 17. Juni"
+                        },
+                        {
+                          "status": "matched",
+                          "location": [
+                            13.345196,
+                            52.514104
+                          ],
+                          "distanceMeters": 6.8,
+                          "roadName": "Straße des 17. Juni"
+                        },
+                        {
+                          "status": "matched",
+                          "location": [
+                            13.345381,
+                            52.514116
+                          ],
+                          "distanceMeters": 4.2,
+                          "roadName": "Straße des 17. Juni"
+                        },
+                        {
+                          "status": "matched",
+                          "location": [
+                            13.345619,
+                            52.514132
+                          ],
+                          "distanceMeters": 0.7,
+                          "roadName": "Straße des 17. Juni"
+                        },
+                        {
+                          "status": "matched",
+                          "location": [
+                            13.345814,
+                            52.514145
+                          ],
+                          "distanceMeters": 0.4,
+                          "roadName": "Straße des 17. Juni"
+                        },
+                        {
+                          "status": "matched",
+                          "location": [
+                            13.346135,
+                            52.514166
+                          ],
+                          "distanceMeters": 2.6,
+                          "roadName": "Straße des 17. Juni"
+                        },
+                        {
+                          "status": "matched",
+                          "location": [
+                            13.346286,
+                            52.514176
+                          ],
+                          "distanceMeters": 1.4,
+                          "roadName": "Straße des 17. Juni"
+                        },
+                        {
+                          "status": "matched",
+                          "location": [
+                            13.346567,
+                            52.514195
+                          ],
+                          "distanceMeters": 5.3,
+                          "roadName": "Straße des 17. Juni"
+                        },
+                        {
+                          "status": "matched",
+                          "location": [
+                            13.346842,
+                            52.514213
+                          ],
+                          "distanceMeters": 5.4,
+                          "roadName": "Straße des 17. Juni"
+                        }
+                      ],
+                      "geometry": "{nedcBodnmXq@gUyE_eBcA{^",
+                      "dataVersion": {
+                        "roads": "2026-11-17",
+                        "addresses": null,
+                        "rules": null
+                      },
+                      "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+                      "warnings": []
+                    }
+                  }
+                ],
+                "problem": null
+              }
+            ]
+          },
+          "problem": null
+        }
+      }
+    }
+  },
+  "errors": {
+    "invalid_body": {
+      "type": "https://mapmira.com/docs/errors/invalid_body",
+      "title": "Bad Request",
+      "status": 400,
+      "code": "invalid_body",
+      "detail": "Request body must be valid JSON.",
+      "requestId": "1c7209ba-f033-475e-9289-e20452412b18"
+    },
+    "unauthorized": {
+      "type": "https://mapmira.com/docs/errors/unauthorized",
+      "title": "Unauthorized",
+      "status": 401,
+      "code": "unauthorized",
+      "detail": "The API key is missing or not valid. Send it as Authorization: Bearer YOUR_API_KEY.",
+      "requestId": "1c7209ba-f033-475e-9289-e20452412b18"
+    },
+    "origin_not_allowed": {
+      "type": "https://mapmira.com/docs/errors/origin_not_allowed",
+      "title": "Forbidden",
+      "status": 403,
+      "code": "origin_not_allowed",
+      "detail": "This public key is not allowed for this site. Add the site to the allowed URLs of the key, or call the API from your server with a secret key.",
+      "requestId": "1c7209ba-f033-475e-9289-e20452412b18"
+    },
+    "place_not_found": {
+      "type": "https://mapmira.com/docs/errors/place_not_found",
+      "title": "Not Found",
+      "status": 404,
+      "code": "place_not_found",
+      "detail": "No place matches this placeId. The place may have been removed or moved; search again.",
+      "requestId": "1c7209ba-f033-475e-9289-e20452412b18"
+    },
+    "method_not_allowed": {
+      "type": "https://mapmira.com/docs/errors/method_not_allowed",
+      "title": "Method Not Allowed",
+      "status": 405,
+      "code": "method_not_allowed",
+      "detail": "This path does not accept this method. See the Allow header.",
+      "requestId": "1c7209ba-f033-475e-9289-e20452412b18"
+    },
+    "payload_too_large": {
+      "type": "https://mapmira.com/docs/errors/payload_too_large",
+      "title": "Content Too Large",
+      "status": 413,
+      "code": "payload_too_large",
+      "detail": "The request body is too large.",
+      "requestId": "1c7209ba-f033-475e-9289-e20452412b18"
+    },
+    "unsupported_media_type": {
+      "type": "https://mapmira.com/docs/errors/unsupported_media_type",
+      "title": "Unsupported Media Type",
+      "status": 415,
+      "code": "unsupported_media_type",
+      "detail": "Send the request body as application/json.",
+      "requestId": "1c7209ba-f033-475e-9289-e20452412b18"
+    },
+    "invalid_field": {
+      "type": "https://mapmira.com/docs/errors/invalid_field",
+      "title": "Unprocessable Entity",
+      "status": 422,
+      "code": "invalid_field",
+      "detail": "'points[0].at' must be an RFC 3339 date-time with a time zone, e.g. 2026-11-04T08:30:00Z.",
+      "requestId": "1c7209ba-f033-475e-9289-e20452412b18",
+      "field": "points[0].at"
+    },
+    "region_not_supported": {
+      "type": "https://mapmira.com/docs/errors/region_not_supported",
+      "title": "Unprocessable Entity",
+      "status": 422,
+      "code": "region_not_supported",
+      "detail": "Road and routing operations are not available in mainland China.",
+      "requestId": "1c7209ba-f033-475e-9289-e20452412b18",
+      "countryCode": "CN",
+      "field": "waypoints[0]",
+      "areaCode": "CN"
+    },
+    "rate_limited": {
+      "type": "https://mapmira.com/docs/errors/rate_limited",
+      "title": "Too Many Requests",
+      "status": 429,
+      "code": "rate_limited",
+      "detail": "Too many requests per second for this key. Retry after the Retry-After delay.",
+      "requestId": "1c7209ba-f033-475e-9289-e20452412b18"
+    },
+    "quota_exceeded": {
+      "type": "https://mapmira.com/docs/errors/quota_exceeded",
+      "title": "Too Many Requests",
+      "status": 429,
+      "code": "quota_exceeded",
+      "detail": "The daily request quota of this key is used up. It resets at 00:00 UTC.",
+      "requestId": "1c7209ba-f033-475e-9289-e20452412b18"
+    },
+    "internal_error": {
+      "type": "https://mapmira.com/docs/errors/internal_error",
+      "title": "Internal Server Error",
+      "status": 500,
+      "code": "internal_error",
+      "detail": "An internal error occurred.",
+      "requestId": "1c7209ba-f033-475e-9289-e20452412b18"
+    },
+    "not_implemented": {
+      "type": "https://mapmira.com/docs/errors/not_implemented",
+      "title": "Not Implemented",
+      "status": 501,
+      "code": "not_implemented",
+      "detail": "This operation is not available in this deployment yet.",
+      "requestId": "1c7209ba-f033-475e-9289-e20452412b18"
+    },
+    "upstream_unavailable": {
+      "type": "https://mapmira.com/docs/errors/upstream_unavailable",
+      "title": "Service Unavailable",
+      "status": 503,
+      "code": "upstream_unavailable",
+      "detail": "The road matching engine is temporarily unavailable. Please retry.",
+      "requestId": "1c7209ba-f033-475e-9289-e20452412b18"
+    },
+    "upstream_timeout": {
+      "type": "https://mapmira.com/docs/errors/upstream_timeout",
+      "title": "Gateway Timeout",
+      "status": 504,
+      "code": "upstream_timeout",
+      "detail": "The request did not finish within the time limit. Retry later, or send a smaller request (fewer points or a shorter trace).",
+      "requestId": "1c7209ba-f033-475e-9289-e20452412b18"
+    },
+    "job_not_found": {
+      "type": "https://mapmira.com/docs/errors/job_not_found",
+      "title": "Not Found",
+      "status": 404,
+      "code": "job_not_found",
+      "detail": "No job with this ID for this key. Jobs are kept 7 days after they are created.",
+      "requestId": "5cdeb9b0-a5a2-4fdd-8929-112cffb23d6e"
+    },
+    "payment_required": {
+      "type": "https://mapmira.com/docs/errors/payment_required",
+      "title": "Payment Required",
+      "status": 402,
+      "code": "payment_required",
+      "detail": "This organization has used its 20,000 free Routing units for this month and billing is not turned on. Routing requests are refused until 2026-12-01T00:00:00Z, when the free units reset. Turn on billing in the Mapmira console to continue.",
+      "requestId": "6a1f0c2e-4b7d-4f8e-9c21-3d5e7a9b0c14",
+      "bundle": "Routing",
+      "resetsAt": "2026-12-01T00:00:00Z"
+    }
+  }
+}

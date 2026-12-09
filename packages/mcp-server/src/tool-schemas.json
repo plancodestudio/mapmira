@@ -1,0 +1,966 @@
+{
+  "contractVersion": "5.5.0",
+  "schemas": {
+    "snap_to_roads": {
+      "type": "object",
+      "properties": {
+        "points": {
+          "type": "array",
+          "description": "GPS points of one drive in time order (2-100). `speedKilometersPerHour` and `headingDegrees` are accepted but not used for matching.",
+          "minItems": 2,
+          "maxItems": 100,
+          "items": {
+            "type": "object",
+            "description": "A GPS point with optional recorded time, speed and heading.",
+            "properties": {
+              "location": {
+                "type": "array",
+                "description": "A WGS 84 position as a GeoJSON position (RFC 7946): `[longitude, latitude]` in decimal degrees, longitude first.",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number"
+                }
+              },
+              "at": {
+                "type": "string",
+                "description": "Time of the fix, RFC 3339 with a time zone."
+              },
+              "speedKilometersPerHour": {
+                "type": "number",
+                "description": "Speed in km/h, when known (0-400).",
+                "minimum": 0,
+                "maximum": 400
+              },
+              "headingDegrees": {
+                "type": "number",
+                "description": "Travel direction in degrees clockwise from north (0-360), when known.",
+                "minimum": 0,
+                "maximum": 360
+              }
+            },
+            "required": [
+              "location"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "geometry": {
+          "type": "object",
+          "description": "Format and detail of the returned line `geometry`.",
+          "properties": {
+            "format": {
+              "type": "string",
+              "description": "`polyline6` (default) and `polyline5`: encoded polyline with 6 or 5 decimals (the polyline algorithm used by Google and Mapbox; latitude first inside the string).",
+              "enum": [
+                "polyline6",
+                "polyline5",
+                "geojson"
+              ],
+              "default": "polyline6"
+            },
+            "detail": {
+              "type": "string",
+              "description": "`full` (default): every vertex. `simplified`: fewer vertices for display (deviation at most 10 m); the boundaries of `segments`, `tunnels` and `spans` are kept and their `coordinateRange` refers to the simplified line. `none`: no line (`geometry` is null; ranges then refer to the full line).",
+              "enum": [
+                "full",
+                "simplified",
+                "none"
+              ],
+              "default": "full"
+            }
+          },
+          "additionalProperties": false
+        },
+        "include": {
+          "type": "array",
+          "description": "Optional blocks. `spans`: road attributes per stretch of the matched line.",
+          "items": {
+            "type": "string",
+            "enum": [
+              "spans"
+            ]
+          }
+        }
+      },
+      "required": [
+        "points"
+      ],
+      "additionalProperties": false
+    },
+    "get_trace_attributes": {
+      "type": "object",
+      "properties": {
+        "points": {
+          "type": "array",
+          "description": "GPS points of one drive in time order (2-500, at most 20 km).",
+          "minItems": 2,
+          "maxItems": 500,
+          "items": {
+            "type": "object",
+            "description": "A GPS point with optional recorded time, speed and heading.",
+            "properties": {
+              "location": {
+                "type": "array",
+                "description": "A WGS 84 position as a GeoJSON position (RFC 7946): `[longitude, latitude]` in decimal degrees, longitude first.",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number"
+                }
+              },
+              "at": {
+                "type": "string",
+                "description": "Time of the fix, RFC 3339 with a time zone."
+              },
+              "speedKilometersPerHour": {
+                "type": "number",
+                "description": "Speed in km/h, when known (0-400).",
+                "minimum": 0,
+                "maximum": 400
+              },
+              "headingDegrees": {
+                "type": "number",
+                "description": "Travel direction in degrees clockwise from north (0-360), when known.",
+                "minimum": 0,
+                "maximum": 360
+              }
+            },
+            "required": [
+              "location"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "geometry": {
+          "type": "object",
+          "description": "Format and detail of the returned line `geometry`.",
+          "properties": {
+            "format": {
+              "type": "string",
+              "description": "`polyline6` (default) and `polyline5`: encoded polyline with 6 or 5 decimals (the polyline algorithm used by Google and Mapbox; latitude first inside the string).",
+              "enum": [
+                "polyline6",
+                "polyline5",
+                "geojson"
+              ],
+              "default": "polyline6"
+            },
+            "detail": {
+              "type": "string",
+              "description": "`full` (default): every vertex. `simplified`: fewer vertices for display (deviation at most 10 m); the boundaries of `segments`, `tunnels` and `spans` are kept and their `coordinateRange` refers to the simplified line. `none`: no line (`geometry` is null; ranges then refer to the full line).",
+              "enum": [
+                "full",
+                "simplified",
+                "none"
+              ],
+              "default": "full"
+            }
+          },
+          "additionalProperties": false
+        },
+        "include": {
+          "type": "array",
+          "description": "Optional blocks. `spans`: road attributes per stretch of the matched line.",
+          "items": {
+            "type": "string",
+            "enum": [
+              "spans"
+            ]
+          }
+        }
+      },
+      "required": [
+        "points"
+      ],
+      "additionalProperties": false
+    },
+    "get_nearest_roads": {
+      "type": "object",
+      "properties": {
+        "points": {
+          "type": "array",
+          "description": "Independent points (1-50); each is handled on its own. `headingDegrees` picks the carriageway in the travel direction. `at` and `speedKilometersPerHour` are accepted but not used.",
+          "minItems": 1,
+          "maxItems": 50,
+          "items": {
+            "type": "object",
+            "description": "A GPS point with optional recorded time, speed and heading.",
+            "properties": {
+              "location": {
+                "type": "array",
+                "description": "A WGS 84 position as a GeoJSON position (RFC 7946): `[longitude, latitude]` in decimal degrees, longitude first.",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number"
+                }
+              },
+              "at": {
+                "type": "string",
+                "description": "Time of the fix, RFC 3339 with a time zone."
+              },
+              "speedKilometersPerHour": {
+                "type": "number",
+                "description": "Speed in km/h, when known (0-400).",
+                "minimum": 0,
+                "maximum": 400
+              },
+              "headingDegrees": {
+                "type": "number",
+                "description": "Travel direction in degrees clockwise from north (0-360), when known.",
+                "minimum": 0,
+                "maximum": 360
+              }
+            },
+            "required": [
+              "location"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "radiusMeters": {
+          "type": "integer",
+          "description": "Search radius in metres (5-100).",
+          "default": 30,
+          "minimum": 5,
+          "maximum": 100
+        },
+        "headingToleranceDegrees": {
+          "type": "integer",
+          "description": "How far a road's direction may differ from `headingDegrees` (5-90).",
+          "default": 45,
+          "minimum": 5,
+          "maximum": 90
+        }
+      },
+      "required": [
+        "points"
+      ],
+      "additionalProperties": false
+    },
+    "compute_route": {
+      "type": "object",
+      "properties": {
+        "waypoints": {
+          "type": "array",
+          "description": "Places to visit in order: start, optional stops, destination (2-10).",
+          "minItems": 2,
+          "maxItems": 10,
+          "items": {
+            "type": "array",
+            "description": "A WGS 84 position as a GeoJSON position (RFC 7946): `[longitude, latitude]` in decimal degrees, longitude first.",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "alternatives": {
+          "type": "integer",
+          "description": "Number of alternative routes to add (0-2).",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 2
+        },
+        "geometry": {
+          "type": "object",
+          "description": "Format and detail of the returned line `geometry`.",
+          "properties": {
+            "format": {
+              "type": "string",
+              "description": "`polyline6` (default) and `polyline5`: encoded polyline with 6 or 5 decimals (the polyline algorithm used by Google and Mapbox; latitude first inside the string).",
+              "enum": [
+                "polyline6",
+                "polyline5",
+                "geojson"
+              ],
+              "default": "polyline6"
+            },
+            "detail": {
+              "type": "string",
+              "description": "`full` (default): every vertex. `simplified`: fewer vertices for display (deviation at most 10 m); the boundaries of `segments`, `tunnels` and `spans` are kept and their `coordinateRange` refers to the simplified line. `none`: no line (`geometry` is null; ranges then refer to the full line).",
+              "enum": [
+                "full",
+                "simplified",
+                "none"
+              ],
+              "default": "full"
+            }
+          },
+          "additionalProperties": false
+        },
+        "include": {
+          "type": "array",
+          "description": "Optional blocks. `spans`: road attributes per stretch of each route, for routes up to 200 km (longer: `spans` null and a `spans_unavailable` warning).",
+          "items": {
+            "type": "string",
+            "enum": [
+              "spans"
+            ]
+          }
+        },
+        "travelMode": {
+          "type": "string",
+          "description": "Vehicle type. Only `car`.",
+          "enum": [
+            "car"
+          ],
+          "default": "car"
+        },
+        "avoidTolls": {
+          "type": "boolean",
+          "description": "Avoid toll roads where possible."
+        },
+        "avoidHighways": {
+          "type": "boolean",
+          "description": "Avoid motorways where possible."
+        },
+        "avoidFerries": {
+          "type": "boolean",
+          "description": "Avoid ferries where possible."
+        }
+      },
+      "required": [
+        "waypoints"
+      ],
+      "additionalProperties": false
+    },
+    "compute_route_matrix": {
+      "type": "object",
+      "properties": {
+        "origins": {
+          "type": "array",
+          "description": "Starting points (1-25).",
+          "minItems": 1,
+          "maxItems": 25,
+          "items": {
+            "type": "array",
+            "description": "A WGS 84 position as a GeoJSON position (RFC 7946): `[longitude, latitude]` in decimal degrees, longitude first.",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "destinations": {
+          "type": "array",
+          "description": "End points (1-25). At most 250 origin-destination pairs, each at most 200 km apart (straight line).",
+          "minItems": 1,
+          "maxItems": 25,
+          "items": {
+            "type": "array",
+            "description": "A WGS 84 position as a GeoJSON position (RFC 7946): `[longitude, latitude]` in decimal degrees, longitude first.",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "travelMode": {
+          "type": "string",
+          "description": "Vehicle type. Only `car`.",
+          "enum": [
+            "car"
+          ],
+          "default": "car"
+        },
+        "avoidTolls": {
+          "type": "boolean",
+          "description": "Avoid toll roads where possible."
+        },
+        "avoidHighways": {
+          "type": "boolean",
+          "description": "Avoid motorways where possible."
+        },
+        "avoidFerries": {
+          "type": "boolean",
+          "description": "Avoid ferries where possible."
+        }
+      },
+      "required": [
+        "origins",
+        "destinations"
+      ],
+      "additionalProperties": false
+    },
+    "compute_isochrones": {
+      "type": "object",
+      "properties": {
+        "location": {
+          "type": "array",
+          "description": "A WGS 84 position as a GeoJSON position (RFC 7946): `[longitude, latitude]` in decimal degrees, longitude first.",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number"
+          }
+        },
+        "contoursMinutes": {
+          "type": "array",
+          "description": "Driving times in minutes (1-4 values, each 1-30).",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 30
+          }
+        },
+        "contoursKilometers": {
+          "type": "array",
+          "description": "Driving distances in kilometres (1-4 values, each 1-30).",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 30
+          }
+        },
+        "travelMode": {
+          "type": "string",
+          "description": "Vehicle type. Only `car`.",
+          "enum": [
+            "car"
+          ],
+          "default": "car"
+        },
+        "avoidTolls": {
+          "type": "boolean",
+          "description": "Avoid toll roads where possible."
+        },
+        "avoidHighways": {
+          "type": "boolean",
+          "description": "Avoid motorways where possible."
+        },
+        "avoidFerries": {
+          "type": "boolean",
+          "description": "Avoid ferries where possible."
+        }
+      },
+      "required": [
+        "location"
+      ],
+      "additionalProperties": false
+    },
+    "optimize_route": {
+      "type": "object",
+      "properties": {
+        "waypoints": {
+          "type": "array",
+          "description": "Places to visit (3-12).",
+          "minItems": 3,
+          "maxItems": 12,
+          "items": {
+            "type": "array",
+            "description": "A WGS 84 position as a GeoJSON position (RFC 7946): `[longitude, latitude]` in decimal degrees, longitude first.",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "geometry": {
+          "type": "object",
+          "description": "Format and detail of the returned line `geometry`.",
+          "properties": {
+            "format": {
+              "type": "string",
+              "description": "`polyline6` (default) and `polyline5`: encoded polyline with 6 or 5 decimals (the polyline algorithm used by Google and Mapbox; latitude first inside the string).",
+              "enum": [
+                "polyline6",
+                "polyline5",
+                "geojson"
+              ],
+              "default": "polyline6"
+            },
+            "detail": {
+              "type": "string",
+              "description": "`full` (default): every vertex. `simplified`: fewer vertices for display (deviation at most 10 m); the boundaries of `segments`, `tunnels` and `spans` are kept and their `coordinateRange` refers to the simplified line. `none`: no line (`geometry` is null; ranges then refer to the full line).",
+              "enum": [
+                "full",
+                "simplified",
+                "none"
+              ],
+              "default": "full"
+            }
+          },
+          "additionalProperties": false
+        },
+        "travelMode": {
+          "type": "string",
+          "description": "Vehicle type. Only `car`.",
+          "enum": [
+            "car"
+          ],
+          "default": "car"
+        },
+        "avoidTolls": {
+          "type": "boolean",
+          "description": "Avoid toll roads where possible."
+        },
+        "avoidHighways": {
+          "type": "boolean",
+          "description": "Avoid motorways where possible."
+        },
+        "avoidFerries": {
+          "type": "boolean",
+          "description": "Avoid ferries where possible."
+        }
+      },
+      "required": [
+        "waypoints"
+      ],
+      "additionalProperties": false
+    },
+    "geocode": {
+      "type": "object",
+      "properties": {
+        "q": {
+          "type": "string",
+          "description": "Free-text address or place (2-256 characters).",
+          "maxLength": 256
+        },
+        "street": {
+          "type": "string",
+          "description": "Structured search: street name."
+        },
+        "houseNumber": {
+          "type": "string",
+          "description": "Structured search: house number."
+        },
+        "district": {
+          "type": "string",
+          "description": "Structured search: district, suburb or neighbourhood."
+        },
+        "city": {
+          "type": "string",
+          "description": "Structured search: city."
+        },
+        "state": {
+          "type": "string",
+          "description": "Structured search: state or region."
+        },
+        "postcode": {
+          "type": "string",
+          "description": "Structured search: postal code."
+        },
+        "country": {
+          "type": "string",
+          "description": "Structured search: country as an ISO 3166-1 alpha-2 code, for example `DE`."
+        },
+        "proximity": {
+          "type": "string",
+          "description": "Position to prefer as `longitude,latitude`, for example `13.4,52.52`; the vehicle or map position is a good choice.",
+          "pattern": "^-?\\d+(\\.\\d+)?,-?\\d+(\\.\\d+)?$"
+        },
+        "radiusMeters": {
+          "type": "integer",
+          "description": "Only results within this distance of `proximity`, in metres (100-200000).",
+          "minimum": 100,
+          "maximum": 200000
+        },
+        "bbox": {
+          "type": "string",
+          "description": "Only results inside `west,south,east,north` (degrees)."
+        },
+        "countries": {
+          "type": "string",
+          "description": "Only results in these countries: ISO 3166-1 alpha-2 codes separated by commas (at most 15), for example `KR,JP`."
+        },
+        "types": {
+          "type": "string",
+          "description": "Kinds of result, separated by commas: `address` (house number), `street`, `locality`, `district`, `city`, `region` (state or county), `country`, `poi` (named places such as shops, stations, buildings and parks)."
+        },
+        "language": {
+          "type": "string",
+          "description": "Result language as a BCP 47 tag: `en`, `ko`, `ja`, `zh` (`zh-Hans`, `zh-Hant`), `de`, `fr`, `es`, `it`, `nl`, `pl`, `ru`, `ar`, `th`, `vi`, `id`, `fi`, `nb`."
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Maximum number of results (1-20).",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 20
+        },
+        "sessionToken": {
+          "type": "string",
+          "description": "Optional UUID v4 that groups the calls of one search (suggestions while typing, then the details of the chosen one) for usage counting."
+        }
+      },
+      "additionalProperties": false
+    },
+    "autocomplete": {
+      "type": "object",
+      "properties": {
+        "q": {
+          "type": "string",
+          "description": "What the user has typed so far (up to 256 characters).",
+          "maxLength": 256
+        },
+        "proximity": {
+          "type": "string",
+          "description": "Position to prefer as `longitude,latitude`, for example `13.4,52.52`; the vehicle or map position is a good choice.",
+          "pattern": "^-?\\d+(\\.\\d+)?,-?\\d+(\\.\\d+)?$"
+        },
+        "radiusMeters": {
+          "type": "integer",
+          "description": "Only results within this distance of `proximity`, in metres (100-200000).",
+          "minimum": 100,
+          "maximum": 200000
+        },
+        "bbox": {
+          "type": "string",
+          "description": "Only results inside `west,south,east,north` (degrees)."
+        },
+        "countries": {
+          "type": "string",
+          "description": "Only results in these countries: ISO 3166-1 alpha-2 codes separated by commas (at most 15), for example `KR,JP`."
+        },
+        "types": {
+          "type": "string",
+          "description": "Kinds of result, separated by commas: `address` (house number), `street`, `locality`, `district`, `city`, `region` (state or county), `country`, `poi` (named places such as shops, stations, buildings and parks)."
+        },
+        "language": {
+          "type": "string",
+          "description": "Result language as a BCP 47 tag: `en`, `ko`, `ja`, `zh` (`zh-Hans`, `zh-Hant`), `de`, `fr`, `es`, `it`, `nl`, `pl`, `ru`, `ar`, `th`, `vi`, `id`, `fi`, `nb`."
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Maximum number of suggestions (1-10).",
+          "default": 5,
+          "minimum": 1,
+          "maximum": 10
+        },
+        "sessionToken": {
+          "type": "string",
+          "description": "Optional UUID v4 that groups the calls of one search (suggestions while typing, then the details of the chosen one) for usage counting."
+        }
+      },
+      "additionalProperties": false
+    },
+    "reverse_geocode": {
+      "type": "object",
+      "properties": {
+        "points": {
+          "type": "array",
+          "description": "Points to look up (1-50).",
+          "minItems": 1,
+          "maxItems": 50,
+          "items": {
+            "type": "array",
+            "description": "A WGS 84 position as a GeoJSON position (RFC 7946): `[longitude, latitude]` in decimal degrees, longitude first.",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "language": {
+          "type": "string",
+          "description": "Result language as a BCP 47 tag: `en`, `ko`, `ja`, `zh` (`zh-Hans`, `zh-Hant`), `de`, `fr`, `es`, `it`, `nl`, `pl`, `ru`, `ar`, `th`, `vi`, `id`, `fi`, `nb`.",
+          "default": "en"
+        }
+      },
+      "required": [
+        "points"
+      ],
+      "additionalProperties": false
+    },
+    "search_nearby_places": {
+      "type": "object",
+      "properties": {
+        "location": {
+          "type": "array",
+          "description": "A WGS 84 position as a GeoJSON position (RFC 7946): `[longitude, latitude]` in decimal degrees, longitude first.",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number"
+          }
+        },
+        "category": {
+          "type": "string",
+          "description": "Kind of place.",
+          "enum": [
+            "fuel",
+            "charging_station",
+            "parking",
+            "car_repair",
+            "car_wash",
+            "rest_area",
+            "hospital",
+            "pharmacy",
+            "police",
+            "fire_station",
+            "toilets"
+          ]
+        },
+        "radiusMeters": {
+          "type": "integer",
+          "description": "Search radius in metres (100-5000).",
+          "default": 1000,
+          "minimum": 100,
+          "maximum": 5000
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Maximum number of places (1-20).",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 20
+        },
+        "language": {
+          "type": "string",
+          "description": "Result language as a BCP 47 tag: `en`, `ko`, `ja`, `zh` (`zh-Hans`, `zh-Hant`), `de`, `fr`, `es`, `it`, `nl`, `pl`, `ru`, `ar`, `th`, `vi`, `id`, `fi`, `nb`.",
+          "default": "en"
+        }
+      },
+      "required": [
+        "location",
+        "category"
+      ],
+      "additionalProperties": false
+    },
+    "render_static_map": {
+      "type": "object",
+      "properties": {
+        "style": {
+          "type": "string",
+          "enum": [
+            "standard-light",
+            "standard-dark",
+            "pale",
+            "light-gray",
+            "dark-gray",
+            "faded",
+            "ocean",
+            "warm",
+            "vivid"
+          ],
+          "default": "standard-light"
+        },
+        "center": {
+          "type": "array",
+          "description": "With `zoom`. Not with `bbox` or `padding`.",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number"
+          }
+        },
+        "zoom": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "bbox": {
+          "type": "array",
+          "description": "`[west, south, east, north]`.",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "number"
+          }
+        },
+        "padding": {
+          "description": "Pixels between the `bbox` (or the fitted markers and paths) and the image edge: one number, or 1-4 numbers in CSS order (top, right, bottom, left), 0-200.",
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 200
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 4,
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 200
+              }
+            }
+          ]
+        },
+        "width": {
+          "type": "integer",
+          "description": "Logical pixels.",
+          "default": 600,
+          "minimum": 1,
+          "maximum": 1280
+        },
+        "height": {
+          "type": "integer",
+          "description": "Logical pixels.",
+          "default": 400,
+          "minimum": 1,
+          "maximum": 1280
+        },
+        "scale": {
+          "type": "integer",
+          "description": "2 doubles the pixels, for high-density screens.",
+          "enum": [
+            1,
+            2
+          ],
+          "default": 1
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "png",
+            "jpeg",
+            "webp"
+          ],
+          "default": "png"
+        },
+        "language": {
+          "type": "string",
+          "description": "Label language; `local` shows local names.",
+          "enum": [
+            "local",
+            "ar",
+            "de",
+            "en",
+            "es",
+            "fi",
+            "fr",
+            "he",
+            "hi",
+            "id",
+            "it",
+            "ja",
+            "ko",
+            "nl",
+            "no",
+            "pl",
+            "pt",
+            "ru",
+            "th",
+            "tr",
+            "uk",
+            "vi",
+            "zh",
+            "zh-Hans",
+            "zh-Hant"
+          ],
+          "default": "en"
+        },
+        "markers": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "object",
+            "properties": {
+              "location": {
+                "type": "array",
+                "description": "A WGS 84 position as a GeoJSON position (RFC 7946): `[longitude, latitude]` in decimal degrees, longitude first.",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number"
+                }
+              },
+              "size": {
+                "type": "string",
+                "enum": [
+                  "small",
+                  "large"
+                ],
+                "default": "small"
+              },
+              "color": {
+                "type": "string",
+                "description": "Fill colour as hex, e.g. `#1b78b5` (the default).",
+                "pattern": "^#?[0-9A-Fa-f]{6}$"
+              },
+              "label": {
+                "type": "string",
+                "description": "One letter A-Z or a number 0-99."
+              }
+            },
+            "required": [
+              "location"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "paths": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "description": "A line, or an area when `fillColor` is given.",
+            "properties": {
+              "coordinates": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "array",
+                  "description": "A WGS 84 position as a GeoJSON position (RFC 7946): `[longitude, latitude]` in decimal degrees, longitude first.",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              },
+              "polyline": {
+                "type": "string",
+                "description": "Encoded polyline (latitude first inside the string)."
+              },
+              "precision": {
+                "type": "integer",
+                "description": "Decimals of `polyline`.",
+                "enum": [
+                  5,
+                  6
+                ],
+                "default": 6
+              },
+              "strokeColor": {
+                "type": "string",
+                "pattern": "^#?[0-9A-Fa-f]{6}$"
+              },
+              "strokeWidth": {
+                "type": "number",
+                "default": 4,
+                "minimum": 0.5,
+                "maximum": 20
+              },
+              "strokeOpacity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "fillColor": {
+                "type": "string",
+                "pattern": "^#?[0-9A-Fa-f]{6}$"
+              },
+              "fillOpacity": {
+                "type": "number",
+                "default": 0.3,
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "get_status": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  }
+}

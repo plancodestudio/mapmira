@@ -1,0 +1,61 @@
+{
+  "name": "@mapmira/client",
+  "version": "0.1.0",
+  "description": "Typed client for the Mapmira map API: map matching (snap to roads), road attributes and speed limits, routing, geocoding and static maps.",
+  "private": false,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p typecheck/tsconfig.json",
+    "test": "npm run build && npm run typecheck && node --test",
+    "prepublishOnly": "npm test"
+  },
+  "keywords": [
+    "mapmira",
+    "map matching",
+    "snap to roads",
+    "routing",
+    "geocoding",
+    "maplibre",
+    "speed limits",
+    "static maps",
+    "openstreetmap",
+    "gps"
+  ],
+  "homepage": "https://mapmira.com/docs/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/plancodestudio/mapmira.git",
+    "directory": "packages/client-js"
+  },
+  "bugs": {
+    "url": "https://github.com/plancodestudio/mapmira/issues"
+  },
+  "license": "MIT",
+  "author": "Plan and Code Studio <support@mapmira.com> (https://mapmira.com)",
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

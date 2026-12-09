@@ -1,0 +1,18 @@
+{
+  "name": "mapmira-example-trip-speed-limits",
+  "version": "0.1.0",
+  "description": "List the roads and speed limits along a GPS trace with Mapmira trace attributes.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node index.mjs sample.csv",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@mapmira/client": "file:../../client-js"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.mapmira/mapmira",
+  "title": "Mapmira",
+  "description": "Snap GPS traces to roads, road speed limits, routing, geocoding and static maps from OpenStreetMap.",
+  "websiteUrl": "https://mapmira.com/docs/",
+  "repository": {
+    "url": "https://github.com/plancodestudio/mapmira",
+    "source": "github",
+    "subfolder": "packages/mcp-server"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@mapmira/mcp",
+      "version": "0.1.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "MAPMIRA_API_KEY",
+          "description": "Mapmira secret API key (sk_...)",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1319 @@
+{
+  "snapToRoads": {
+    "method": "POST",
+    "path": "/roads/v1/snap",
+    "request": {
+      "points": [
+        {
+          "location": [
+            151.081834,
+            -33.847671
+          ],
+          "at": "2026-11-03T21:28:00Z"
+        },
+        {
+          "location": [
+            151.08225,
+            -33.847604
+          ],
+          "at": "2026-11-03T21:28:04Z"
+        },
+        {
+          "location": [
+            151.083244,
+            -33.847714
+          ],
+          "at": "2026-11-03T21:28:12Z"
+        },
+        {
+          "location": [
+            151.083961,
+            -33.847769
+          ],
+          "at": "2026-11-03T21:28:19Z"
+        }
+      ]
+    },
+    "response": {
+      "data": {
+        "countryCode": "AU",
+        "matchedRatio": 1,
+        "lengthMeters": 205,
+        "tracepoints": [
+          {
+            "status": "matched",
+            "location": [
+              151.081834,
+              -33.847671
+            ],
+            "distanceMeters": 0,
+            "roadName": null
+          },
+          {
+            "status": "matched",
+            "location": [
+              151.08225,
+              -33.847604
+            ],
+            "distanceMeters": 0.1,
+            "roadName": "Victoria Avenue"
+          },
+          {
+            "status": "matched",
+            "location": [
+              151.083243,
+              -33.847714
+            ],
+            "distanceMeters": 0,
+            "roadName": "Victoria Avenue"
+          },
+          {
+            "status": "matched",
+            "location": [
+              151.083961,
+              -33.847769
+            ],
+            "distanceMeters": 0.1,
+            "roadName": "Victoria Avenue"
+          }
+        ],
+        "geometry": "lv{p_Asuhd_H_DuAIqAu@kAxAmQd@oEn@wIn@aKPsCpD_hA",
+        "dataVersion": {
+          "roads": "2026-11-01",
+          "addresses": null,
+          "rules": null
+        },
+        "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+        "warnings": []
+      }
+    }
+  },
+  "getTraceAttributes": {
+    "method": "POST",
+    "path": "/roads/v1/trace-attributes",
+    "request": {
+      "points": [
+        {
+          "location": [
+            151.081834,
+            -33.847671
+          ],
+          "at": "2026-11-03T21:28:00Z"
+        },
+        {
+          "location": [
+            151.08225,
+            -33.847604
+          ],
+          "at": "2026-11-03T21:28:04Z"
+        },
+        {
+          "location": [
+            151.083244,
+            -33.847714
+          ],
+          "at": "2026-11-03T21:28:12Z"
+        },
+        {
+          "location": [
+            151.083961,
+            -33.847769
+          ],
+          "at": "2026-11-03T21:28:19Z"
+        },
+        {
+          "location": [
+            151.084857,
+            -33.847847
+          ],
+          "at": "2026-11-03T21:28:27Z"
+        }
+      ]
+    },
+    "response": {
+      "data": {
+        "countryCode": "AU",
+        "summary": {
+          "lengthMeters": 288,
+          "matchedRatio": 1,
+          "dominantRoadClass": "residential",
+          "roadNames": [
+            "Victoria Street",
+            "Victoria Avenue"
+          ],
+          "speedLimitMinKilometersPerHour": 10,
+          "speedLimitMaxKilometersPerHour": 50,
+          "hasTunnel": false,
+          "hasBridge": false,
+          "hasRoundabout": false,
+          "hasToll": false,
+          "maxHeightMeters": 2.5,
+          "maxWeightTonnes": null
+        },
+        "segments": [
+          {
+            "name": null,
+            "names": [],
+            "roadClass": "unclassified",
+            "roadUse": "road",
+            "speedLimitKilometersPerHour": null,
+            "isSpeedUnlimited": false,
+            "speedLimitUnit": "kmh",
+            "isTunnel": false,
+            "isBridge": false,
+            "isToll": false,
+            "isRoundabout": false,
+            "lengthMeters": 10,
+            "osmWayIds": [
+              224371215
+            ],
+            "coordinateRange": [
+              0,
+              1
+            ],
+            "rules": null
+          },
+          {
+            "name": "Victoria Street",
+            "names": [
+              "Victoria Street"
+            ],
+            "roadClass": "unclassified",
+            "roadUse": "road",
+            "speedLimitKilometersPerHour": 10,
+            "isSpeedUnlimited": false,
+            "speedLimitUnit": "kmh",
+            "isTunnel": false,
+            "isBridge": false,
+            "isToll": false,
+            "isRoundabout": false,
+            "lengthMeters": 8,
+            "osmWayIds": [
+              236531527
+            ],
+            "coordinateRange": [
+              1,
+              3
+            ],
+            "rules": null
+          },
+          {
+            "name": "Victoria Avenue",
+            "names": [
+              "Victoria Avenue"
+            ],
+            "roadClass": "unclassified",
+            "roadUse": "road",
+            "speedLimitKilometersPerHour": 10,
+            "isSpeedUnlimited": false,
+            "speedLimitUnit": "kmh",
+            "isTunnel": false,
+            "isBridge": false,
+            "isToll": false,
+            "isRoundabout": false,
+            "lengthMeters": 28,
+            "osmWayIds": [
+              25021632
+            ],
+            "coordinateRange": [
+              3,
+              4
+            ],
+            "rules": {
+              "conditionalSpeedLimit": null,
+              "maxHeightMeters": 2.5,
+              "maxWeightTonnes": null,
+              "hgvAccess": null
+            }
+          },
+          {
+            "name": "Victoria Avenue",
+            "names": [
+              "Victoria Avenue"
+            ],
+            "roadClass": "unclassified",
+            "roadUse": "road",
+            "speedLimitKilometersPerHour": 10,
+            "isSpeedUnlimited": false,
+            "speedLimitUnit": "kmh",
+            "isTunnel": true,
+            "isBridge": false,
+            "isToll": false,
+            "isRoundabout": false,
+            "lengthMeters": 26,
+            "osmWayIds": [
+              1189132402
+            ],
+            "coordinateRange": [
+              4,
+              6
+            ],
+            "rules": {
+              "conditionalSpeedLimit": null,
+              "maxHeightMeters": 2.5,
+              "maxWeightTonnes": null,
+              "hgvAccess": null
+            }
+          },
+          {
+            "name": "Victoria Avenue",
+            "names": [
+              "Victoria Avenue"
+            ],
+            "roadClass": "residential",
+            "roadUse": "road",
+            "speedLimitKilometersPerHour": 10,
+            "isSpeedUnlimited": false,
+            "speedLimitUnit": "kmh",
+            "isTunnel": false,
+            "isBridge": false,
+            "isToll": false,
+            "isRoundabout": false,
+            "lengthMeters": 25,
+            "osmWayIds": [
+              1189132401
+            ],
+            "coordinateRange": [
+              6,
+              8
+            ],
+            "rules": {
+              "conditionalSpeedLimit": null,
+              "maxHeightMeters": 2.5,
+              "maxWeightTonnes": null,
+              "hgvAccess": null
+            }
+          },
+          {
+            "name": "Victoria Avenue",
+            "names": [
+              "Victoria Avenue"
+            ],
+            "roadClass": "residential",
+            "roadUse": "road",
+            "speedLimitKilometersPerHour": 50,
+            "isSpeedUnlimited": false,
+            "speedLimitUnit": "kmh",
+            "isTunnel": false,
+            "isBridge": false,
+            "isToll": false,
+            "isRoundabout": false,
+            "lengthMeters": 118,
+            "osmWayIds": [
+              236531526
+            ],
+            "coordinateRange": [
+              8,
+              11
+            ],
+            "rules": {
+              "conditionalSpeedLimit": {
+                "speedLimitKilometersPerHour": 40,
+                "condition": "40 @ (Mo-Fr 08:00-09:30,14:30-16:00; PH off; SH off)"
+              },
+              "maxHeightMeters": null,
+              "maxWeightTonnes": null,
+              "hgvAccess": null
+            }
+          },
+          {
+            "name": "Victoria Avenue",
+            "names": [
+              "Victoria Avenue"
+            ],
+            "roadClass": "residential",
+            "roadUse": "road",
+            "speedLimitKilometersPerHour": null,
+            "isSpeedUnlimited": false,
+            "speedLimitUnit": "kmh",
+            "isTunnel": false,
+            "isBridge": false,
+            "isToll": false,
+            "isRoundabout": false,
+            "lengthMeters": 73,
+            "osmWayIds": [
+              406694321
+            ],
+            "coordinateRange": [
+              11,
+              14
+            ],
+            "rules": null
+          }
+        ],
+        "tracepoints": [
+          {
+            "status": "matched",
+            "location": [
+              151.081834,
+              -33.847671
+            ],
+            "distanceMeters": 0,
+            "segmentIndex": 0
+          },
+          {
+            "status": "matched",
+            "location": [
+              151.08225,
+              -33.847604
+            ],
+            "distanceMeters": 0.1,
+            "segmentIndex": 2
+          },
+          {
+            "status": "matched",
+            "location": [
+              151.083243,
+              -33.847714
+            ],
+            "distanceMeters": 0,
+            "segmentIndex": 5
+          },
+          {
+            "status": "matched",
+            "location": [
+              151.083961,
+              -33.847769
+            ],
+            "distanceMeters": 0.1,
+            "segmentIndex": 5
+          },
+          {
+            "status": "matched",
+            "location": [
+              151.084856,
+              -33.847847
+            ],
+            "distanceMeters": 0.1,
+            "segmentIndex": 6
+          }
+        ],
+        "geometry": "lv{p_Asuhd_H_DuAIqAu@kAxAmQd@oEn@wIn@aKPsCpD_hAByAHaCDgCFeA`Csi@",
+        "tunnels": [
+          {
+            "lengthMeters": 26,
+            "coordinateRange": [
+              4,
+              6
+            ]
+          }
+        ],
+        "dataVersion": {
+          "roads": "2026-11-01",
+          "addresses": null,
+          "rules": "2026-11-01"
+        },
+        "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+        "warnings": []
+      }
+    }
+  },
+  "getNearestRoads": {
+    "method": "POST",
+    "path": "/roads/v1/nearest",
+    "request": {
+      "points": [
+        {
+          "location": [
+            151.083244,
+            -33.847714
+          ],
+          "at": "2026-11-03T21:30:00Z",
+          "headingDegrees": 95
+        }
+      ]
+    },
+    "response": {
+      "data": {
+        "results": [
+          {
+            "status": "found",
+            "road": {
+              "location": [
+                151.083243,
+                -33.847714
+              ],
+              "distanceMeters": 0,
+              "headingDegrees": 95,
+              "isHeadingMatched": true,
+              "isAmbiguous": false,
+              "name": "Victoria Avenue",
+              "names": [
+                "Victoria Avenue"
+              ],
+              "roadClass": "residential",
+              "roadUse": "road",
+              "speedLimitKilometersPerHour": 50,
+              "isSpeedUnlimited": false,
+              "speedLimitUnit": "kmh",
+              "isTunnel": false,
+              "isBridge": false,
+              "isToll": false,
+              "isRoundabout": false,
+              "osmWayId": 236531526,
+              "countryCode": "AU",
+              "rules": {
+                "conditionalSpeedLimit": {
+                  "speedLimitKilometersPerHour": 40,
+                  "condition": "40 @ (Mo-Fr 08:00-09:30,14:30-16:00; PH off; SH off)"
+                },
+                "maxHeightMeters": null,
+                "maxWeightTonnes": null,
+                "hgvAccess": null
+              }
+            }
+          }
+        ],
+        "dataVersion": {
+          "roads": "2026-11-01",
+          "addresses": null,
+          "rules": "2026-11-01"
+        },
+        "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+        "warnings": []
+      }
+    }
+  },
+  "computeRoute": {
+    "method": "POST",
+    "path": "/routing/v1/routes",
+    "request": {
+      "waypoints": [
+        [
+          151.081834,
+          -33.847671
+        ],
+        [
+          151.084857,
+          -33.847847
+        ]
+      ]
+    },
+    "response": {
+      "data": {
+        "routes": [
+          {
+            "distanceMeters": 288,
+            "durationSeconds": 80,
+            "hasToll": false,
+            "hasHighway": false,
+            "hasFerry": false,
+            "geometry": "lv{p_Asuhd_H_DuAIqA`K{iCFeA`Csi@",
+            "legs": [
+              {
+                "distanceMeters": 288,
+                "durationSeconds": 80
+              }
+            ]
+          }
+        ],
+        "dataVersion": {
+          "roads": "2026-11-01",
+          "addresses": null,
+          "rules": null
+        },
+        "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+        "warnings": []
+      }
+    }
+  },
+  "computeRouteMatrix": {
+    "method": "POST",
+    "path": "/routing/v1/matrix",
+    "request": {
+      "origins": [
+        [
+          151.2093,
+          -33.8688
+        ],
+        [
+          151.2153,
+          -33.8568
+        ]
+      ],
+      "destinations": [
+        [
+          151.1753,
+          -33.9399
+        ],
+        [
+          151.2743,
+          -33.8915
+        ]
+      ]
+    },
+    "response": {
+      "data": {
+        "rows": [
+          [
+            {
+              "distanceMeters": 16188,
+              "durationSeconds": 1029
+            },
+            {
+              "distanceMeters": 8684,
+              "durationSeconds": 631
+            }
+          ],
+          [
+            {
+              "distanceMeters": 16329,
+              "durationSeconds": 1087
+            },
+            {
+              "distanceMeters": 9694,
+              "durationSeconds": 731
+            }
+          ]
+        ],
+        "dataVersion": {
+          "roads": "2026-11-01",
+          "addresses": null,
+          "rules": null
+        },
+        "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+        "warnings": []
+      }
+    }
+  },
+  "computeIsochrones": {
+    "method": "POST",
+    "path": "/routing/v1/isochrones",
+    "request": {
+      "location": [
+        151.2093,
+        -33.8688
+      ],
+      "contoursMinutes": [
+        5
+      ]
+    },
+    "response": {
+      "data": {
+        "contours": [
+          {
+            "contourMinutes": 5,
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    151.2113,
+                    -33.833613
+                  ],
+                  [
+                    151.209106,
+                    -33.838606
+                  ],
+                  [
+                    151.2083,
+                    -33.839103
+                  ],
+                  [
+                    151.2063,
+                    -33.837964
+                  ],
+                  [
+                    151.211999,
+                    -33.841799
+                  ],
+                  [
+                    151.211164,
+                    -33.840799
+                  ],
+                  [
+                    151.211981,
+                    -33.833799
+                  ],
+                  [
+                    151.2113,
+                    -33.833613
+                  ]
+                ]
+              ]
+            }
+          }
+        ],
+        "dataVersion": {
+          "roads": "2026-11-01",
+          "addresses": null,
+          "rules": null
+        },
+        "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+        "warnings": []
+      }
+    }
+  },
+  "optimizeRoute": {
+    "method": "POST",
+    "path": "/routing/v1/optimized-routes",
+    "request": {
+      "waypoints": [
+        [
+          151.2093,
+          -33.8688
+        ],
+        [
+          151.2743,
+          -33.8915
+        ],
+        [
+          151.2153,
+          -33.8568
+        ],
+        [
+          151.1753,
+          -33.9399
+        ]
+      ]
+    },
+    "response": {
+      "data": {
+        "waypointOrder": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "route": {
+          "distanceMeters": 28153,
+          "durationSeconds": 2248,
+          "hasToll": false,
+          "hasHighway": true,
+          "hasFerry": false,
+          "geometry": "~ler_Aoqal_HlAaQJqAdwgCvsiAvCN??",
+          "legs": [
+            {
+              "distanceMeters": 1811,
+              "durationSeconds": 227
+            },
+            {
+              "distanceMeters": 9693,
+              "durationSeconds": 731
+            },
+            {
+              "distanceMeters": 16648,
+              "durationSeconds": 1290
+            }
+          ]
+        },
+        "dataVersion": {
+          "roads": "2026-11-01",
+          "addresses": null,
+          "rules": null
+        },
+        "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+        "warnings": []
+      }
+    }
+  },
+  "geocode": {
+    "method": "GET",
+    "path": "/search/v1/geocode",
+    "request": null,
+    "response": {
+      "data": {
+        "results": [
+          {
+            "placeId": "osm:n3624455301@52.51709,13.391203",
+            "label": "5 Unter den Linden, Mitte, Berlin, 10117, Germany",
+            "name": null,
+            "houseNumber": "5",
+            "street": "Unter den Linden",
+            "district": "Mitte",
+            "city": "Berlin",
+            "state": "Berlin",
+            "postcode": "10117",
+            "country": "Germany",
+            "countryCode": "DE",
+            "type": "house",
+            "category": "place:house",
+            "location": [
+              13.391203,
+              52.51709
+            ],
+            "distanceMeters": null,
+            "mainText": "5 Unter den Linden",
+            "secondaryText": "Mitte, Berlin, 10117, Germany",
+            "bbox": null,
+            "language": "en",
+            "confidence": "exact",
+            "matchType": "exact",
+            "highlights": {
+              "label": [
+                {
+                  "start": 0,
+                  "end": 1
+                },
+                {
+                  "start": 2,
+                  "end": 7
+                },
+                {
+                  "start": 8,
+                  "end": 11
+                },
+                {
+                  "start": 12,
+                  "end": 18
+                },
+                {
+                  "start": 27,
+                  "end": 33
+                }
+              ],
+              "mainText": [
+                {
+                  "start": 0,
+                  "end": 1
+                },
+                {
+                  "start": 2,
+                  "end": 7
+                },
+                {
+                  "start": 8,
+                  "end": 11
+                },
+                {
+                  "start": 12,
+                  "end": 18
+                }
+              ],
+              "secondaryText": [
+                {
+                  "start": 7,
+                  "end": 13
+                }
+              ]
+            }
+          },
+          {
+            "placeId": "osm:w4067555@52.516665,13.38813",
+            "label": "Unter den Linden, Mitte, Berlin, 10117, Germany",
+            "name": null,
+            "houseNumber": null,
+            "street": "Unter den Linden",
+            "district": "Mitte",
+            "city": "Berlin",
+            "state": "Berlin",
+            "postcode": "10117",
+            "country": "Germany",
+            "countryCode": "DE",
+            "type": "street",
+            "category": "highway:primary",
+            "location": [
+              13.38813,
+              52.516665
+            ],
+            "distanceMeters": null,
+            "mainText": "Unter den Linden",
+            "secondaryText": "Mitte, Berlin, 10117, Germany",
+            "bbox": null,
+            "language": "en",
+            "confidence": "medium",
+            "matchType": "fallback",
+            "highlights": {
+              "label": [
+                {
+                  "start": 0,
+                  "end": 5
+                },
+                {
+                  "start": 6,
+                  "end": 9
+                },
+                {
+                  "start": 10,
+                  "end": 16
+                },
+                {
+                  "start": 25,
+                  "end": 31
+                }
+              ],
+              "mainText": [
+                {
+                  "start": 0,
+                  "end": 5
+                },
+                {
+                  "start": 6,
+                  "end": 9
+                },
+                {
+                  "start": 10,
+                  "end": 16
+                }
+              ],
+              "secondaryText": [
+                {
+                  "start": 7,
+                  "end": 13
+                }
+              ]
+            }
+          }
+        ],
+        "dataVersion": {
+          "roads": null,
+          "addresses": "2026-10-31",
+          "rules": null
+        },
+        "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+        "warnings": []
+      }
+    }
+  },
+  "autocomplete": {
+    "method": "GET",
+    "path": "/search/v1/autocomplete",
+    "request": null,
+    "response": {
+      "data": {
+        "suggestions": [
+          {
+            "placeId": "osm:n240109189@52.517037,13.38886",
+            "label": "Berlin, 10117, Germany",
+            "name": "Berlin",
+            "houseNumber": null,
+            "street": null,
+            "district": null,
+            "city": null,
+            "state": "Berlin",
+            "postcode": "10117",
+            "country": "Germany",
+            "countryCode": "DE",
+            "type": "city",
+            "category": "place:city",
+            "location": [
+              13.38886,
+              52.517037
+            ],
+            "distanceMeters": 1140.7,
+            "mainText": "Berlin",
+            "secondaryText": "10117, Germany",
+            "bbox": [
+              13.088345,
+              52.338245,
+              13.761161,
+              52.675509
+            ],
+            "language": "en",
+            "confidence": "high",
+            "matchType": "exact",
+            "highlights": {
+              "label": [
+                {
+                  "start": 0,
+                  "end": 4
+                }
+              ],
+              "mainText": [
+                {
+                  "start": 0,
+                  "end": 4
+                }
+              ],
+              "secondaryText": []
+            }
+          },
+          {
+            "placeId": "osm:w24839591@52.519079,13.401015",
+            "label": "Berliner Dom, 1 Am Lustgarten, Mitte, Berlin, 10178, Germany",
+            "name": "Berliner Dom",
+            "houseNumber": "1",
+            "street": "Am Lustgarten",
+            "district": "Mitte",
+            "city": "Berlin",
+            "state": "Berlin",
+            "postcode": "10178",
+            "country": "Germany",
+            "countryCode": "DE",
+            "type": "house",
+            "category": "amenity:place_of_worship",
+            "location": [
+              13.401015,
+              52.519079
+            ],
+            "distanceMeters": 288.5,
+            "mainText": "Berliner Dom",
+            "secondaryText": "1 Am Lustgarten, Mitte, Berlin, 10178, Germany",
+            "bbox": null,
+            "language": "en",
+            "confidence": "high",
+            "matchType": "exact",
+            "highlights": {
+              "label": [
+                {
+                  "start": 0,
+                  "end": 4
+                },
+                {
+                  "start": 38,
+                  "end": 42
+                }
+              ],
+              "mainText": [
+                {
+                  "start": 0,
+                  "end": 4
+                }
+              ],
+              "secondaryText": [
+                {
+                  "start": 24,
+                  "end": 28
+                }
+              ]
+            }
+          }
+        ],
+        "dataVersion": {
+          "roads": null,
+          "addresses": "2026-10-31",
+          "rules": null
+        },
+        "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+        "warnings": []
+      }
+    }
+  },
+  "reverseGeocode": {
+    "method": "POST",
+    "path": "/search/v1/reverse",
+    "request": {
+      "points": [
+        [
+          2.2945,
+          48.8584
+        ],
+        [
+          151.2153,
+          -33.8568
+        ]
+      ],
+      "language": "en"
+    },
+    "response": {
+      "data": {
+        "results": [
+          {
+            "status": "found",
+            "address": {
+              "label": "5 Avenue Anatole France, Paris, Île-de-France, 75007",
+              "name": "Madame Brasserie",
+              "houseNumber": "5",
+              "street": "Avenue Anatole France",
+              "district": "Paris",
+              "city": "Paris",
+              "state": "Île-de-France",
+              "postcode": "75007",
+              "country": "France",
+              "countryCode": "FR",
+              "type": "house",
+              "category": "amenity:fast_food",
+              "location": [
+                2.294576,
+                48.858448
+              ],
+              "distanceMeters": 7.7
+            }
+          },
+          {
+            "status": "found",
+            "address": {
+              "label": "Northern Broadwalk, Sydney, New South Wales, 2000",
+              "name": "Joan Sutherland Theatre",
+              "houseNumber": null,
+              "street": "Northern Broadwalk",
+              "district": "Sydney",
+              "city": "Sydney",
+              "state": "New South Wales",
+              "postcode": "2000",
+              "country": "Australia",
+              "countryCode": "AU",
+              "type": "house",
+              "category": "amenity:theatre",
+              "location": [
+                151.215545,
+                -33.856908
+              ],
+              "distanceMeters": 25.6
+            }
+          }
+        ],
+        "dataVersion": {
+          "roads": null,
+          "addresses": "2026-10-31",
+          "rules": null
+        },
+        "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+        "warnings": []
+      }
+    }
+  },
+  "searchNearbyPlaces": {
+    "method": "POST",
+    "path": "/search/v1/nearby",
+    "request": {
+      "location": [
+        -73.9855,
+        40.758
+      ],
+      "category": "fuel",
+      "limit": 2
+    },
+    "response": {
+      "data": {
+        "places": [
+          {
+            "name": "Mobil",
+            "category": "fuel",
+            "location": [
+              -73.997875,
+              40.755976
+            ],
+            "distanceMeters": 1066,
+            "address": {
+              "label": "466 10th Avenue, Manhattan, New York, 10018",
+              "name": null,
+              "houseNumber": "466",
+              "street": "10th Avenue",
+              "district": "Manhattan",
+              "city": "New York",
+              "state": "New York",
+              "postcode": "10018",
+              "country": "United States",
+              "countryCode": "US",
+              "type": "house",
+              "category": "amenity:fuel",
+              "location": [
+                -73.997875,
+                40.755976
+              ],
+              "distanceMeters": 1066.3
+            }
+          },
+          {
+            "name": "Mobil",
+            "category": "fuel",
+            "location": [
+              -73.993988,
+              40.766253
+            ],
+            "distanceMeters": 1163,
+            "address": {
+              "label": "718 11th Avenue, Manhattan, New York, 10036",
+              "name": null,
+              "houseNumber": "718",
+              "street": "11th Avenue",
+              "district": "Manhattan",
+              "city": "New York",
+              "state": "New York",
+              "postcode": "10036",
+              "country": "United States",
+              "countryCode": "US",
+              "type": "house",
+              "category": "amenity:fuel",
+              "location": [
+                -73.993988,
+                40.766253
+              ],
+              "distanceMeters": 1163.2
+            }
+          }
+        ],
+        "dataVersion": {
+          "roads": null,
+          "addresses": "2026-10-31",
+          "rules": null
+        },
+        "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+        "warnings": []
+      }
+    }
+  },
+  "renderStaticMap": {
+    "method": "POST",
+    "path": "/maps/v1/static",
+    "request": {
+      "format": "webp",
+      "scale": 2,
+      "style": "standard-light",
+      "width": 960,
+      "height": 600,
+      "bbox": [
+        13.306586,
+        52.460586,
+        13.468754,
+        52.519918
+      ],
+      "padding": [
+        64,
+        44,
+        36,
+        44
+      ],
+      "paths": [
+        {
+          "polyline": "a~iccBm~ekXCg@eDup@q@gNwEa_AsFchAy@ePmEk|@jDoLn@kBzMy`@~@_Cj@yAvAoDnBb@x@Pp@NpK|C~FDbH~CrAj@bEjBzEpCjAh@z@ZvNjFvh@lRfA`@tCdAbDnAfZ`LdDnAnLrExAj@ZJfAb@hDnAvFhBjA^t@TxAd@`IdCpY`J~@X|C`A`DbAhSfGtNhEvM~DfA\\dCt@`Ct@vAb@lA^lJxClDhAxHbCtMdErDjAjH~BND~B|C|CrAfDzA`@Rr@\\~Ax@`ClAdFfCdBz@hCpAx@ZhBn@fN`G\\JvA`@dAVzZtIrEnAfCx@zLdDlA`@vAf@rBp@tBv@~Al@f@NnEtAzDvA|m@hUxCdAtCpAfd@nQvClAzCpA`z@f^nF|B|EdApEQt@MbA]rAi@tBy@hHcDhCkA`Ac@`@SlCqApD_B`GsBhGkAhDa@hAIlHIdDVf@DjM`AfFp@`HlBtMdFbw@fa@|DlI|KlJnElD`LpJnJ|EvAj@dHrBrJ~@|IApH_ApDw@vF_BrI}DbF_ExI{IfNaPns@w`Av{@ksAvh@e|@|N{VvEcL~HuQxJyS`DuJfEgU~Sgf@~V{u@t@{BzJk^pMwg@`Ncp@rGg_@|E_ZnC}Q|BiQlGui@lCmZ|BgY~Bo_@pBw^bA}Xb@mO`CixADec@H}kB`@caFWozCEeX}@up@gBmk@uAsZ]wHaG{z@oIslAiHwnAaGwbBw@g_@g@sR]{`@Uej@W}r@@sZXiX`@kQt@qPtAcUdBkTpAwLhAeJxAsKtAoJlB{KpBkKnBqHv@yChDaNbDyKlCqIxCyHdHcOjIcPxI_NdJmMjI{Jn]ma@dL}M~KwNt[ke@jLoSrGgMjUef@vKuXjOkb@lNug@`Mkl@nGed@zEma@jD}h@r@gTf@_TAk{@y@ka@uBa_@oA_QgB}TyQ_cBmCyZgAoQ_@mK_Aeb@Jo`@rAw^|Ae\\nCmX|Dc[vDmV|EgWxFkW`\\oaA~a@akAlVwq@tUqr@~Vgt@xIyZhCaMvDkQlEaX`B{LzBuT|Y}kCxFsl@zDci@fEku@vC}v@jBum@f@sNpF}dCjB}hCdBafCxCe|BhAwn@dBkl@jAgYpBw`@hCu^lEkd@lCaVhG{d@zD_VtCcP~WgmA~Oyh@~wA}iExIyYnK{^lPaq@dN{l@bTiiA`Iqc@|FuZnGsZlHsZtJ_YxJsSbLySlTm[`Q{R~OoPxRmTlKeMxOqT~OwZzNab@lHuYnGmZ~Ew\\nEi]nKg_An@wKRmBzPk}AxGer@dGcs@vDqe@tFm~@~Dw}@bBgi@b@sUbAavAQ_e@kBsd@q@iJeCy\\iKgp@{Mgx@s@yG}Dw^qBwb@_Aw\\Ok^d@c^jDkn@pC}m@Lyq@eCa~@}Rm}BcFml@{NswF}Gs|AcEiz@uKggBq@_JsGecAyBab@qBsh@{@{b@U_lASqeA{@ofAsAiw@mBuk@cCac@wAyVeB{TkKmhAi@gGuBiTuPaeBp@gG{AsOi@gH_@wF]}HY}IImBM{GI{HGcKAuIEuVE{FMwKUaLWmJa@iLi@sKiAkQi@oHq@eIeA}JoAmKqAyJyAyJgByKoAeHcAoFuByJ{BqJ{ByIsDuMmCyIuAkEqEkMeHgQqBsJyCmG}FiLiFsJyGsKqDuFyFeI{C}DgDaE{NgOuRuR{P{M}IsFw[sPuVwIcgAmZmMkCsSkEcYyHoUmGw^{Mqd@oSqPqIuJuFqb@wVoj@k^aUaKuUgJqd@qKmGoAiVsCag@yAuWvAug@hF{i@jNiSrHsT~Ies@ne@iWbPqYbRqSnK{N`GyNrDkMpBqMt@}M?eMo@}i@qGui@wIyd@uF}QuAgTCcGT{Gl@_PlDcW~G}PfGuN~HoR|NsZ|ZuVvS{MrIoSpJoQ`HsX|EqSjAuWgD}b@}@_f@aCuMeCkMwCgMgEcL_FeG}C_Ag@cAi@gDeBeBYgBYcBHiBb@kNlTe@t@_D|E}BdEaMjVmBrDeAnCwCvG{C_FaByCk@aAkS_[yMaSiFqIcFgIcA_BaAeBw@qAcAcB_DiFc@o@uPmVeNcSeDiEqNyQ_EqFyAmBg@m@{KkNid@}k@}NuRoCkCiDuDsDcF_kAu{AoJgLmNkM{LcMkDmCcBcAsCw@eDCiG}CaAe@gN_I{EwBoFqB{HsE}EuCuBoAmJyHaEgCiBiAkFmCqEoBwHkC}Bu@kDkAqAa@oJ{CcA[aIiCsHyBm@QiA]kCu@}E{AiA_@oYeJgDcAqGsBwMeEmIiCw@OiAG}AAyHf@cNbA}Gh@_AFqIn@{ABoAKcAWkFiBmIuCyBcAgAy@eAgAUYc@i@}@aBq@uAq@sBNqHUmCGsB?mBJ_DlCm[dFgl@`@kEl@yG",
+          "precision": 6,
+          "strokeColor": "#1b78b5",
+          "strokeWidth": 6
+        }
+      ],
+      "markers": [
+        {
+          "location": [
+            13.3074,
+            52.4999
+          ],
+          "size": "large",
+          "color": "#14171b",
+          "label": "A"
+        },
+        {
+          "location": [
+            13.4688,
+            52.5024
+          ],
+          "size": "large",
+          "color": "#1b78b5",
+          "label": "B"
+        }
+      ]
+    },
+    "response": null
+  },
+  "getStatus": {
+    "method": "GET",
+    "path": "/status/v1",
+    "request": null,
+    "response": {
+      "data": {
+        "status": "ok",
+        "apiVersion": "5.5.0",
+        "datasets": {
+          "roads": {
+            "date": "2026-11-08",
+            "isUpdating": false,
+            "excludedAreas": [
+              "CN",
+              "KP",
+              "IR",
+              "SY",
+              "CU",
+              "UA-43"
+            ]
+          },
+          "addresses": {
+            "date": "2026-10-31"
+          },
+          "rules": {
+            "date": "2026-11-08",
+            "countries": [
+              "AE",
+              "AL",
+              "AR",
+              "AT",
+              "AU",
+              "BA",
+              "BE",
+              "BG",
+              "BH",
+              "BN",
+              "BR",
+              "CA",
+              "CH",
+              "CL",
+              "CO",
+              "CR",
+              "CY",
+              "CZ",
+              "DE",
+              "DK",
+              "EC",
+              "EE",
+              "EG",
+              "ES",
+              "FI",
+              "FR",
+              "GB",
+              "GE",
+              "GH",
+              "GR",
+              "GT",
+              "HK",
+              "HR",
+              "HU",
+              "ID",
+              "IE",
+              "IL",
+              "IN",
+              "IS",
+              "IT",
+              "JO",
+              "JP",
+              "KE",
+              "KH",
+              "KR",
+              "KW",
+              "KZ",
+              "LK",
+              "LT",
+              "LU",
+              "LV",
+              "MA",
+              "MD",
+              "ME",
+              "MK",
+              "MN",
+              "MO",
+              "MT",
+              "MX",
+              "MY",
+              "NG",
+              "NL",
+              "NO",
+              "NZ",
+              "OM",
+              "PA",
+              "PE",
+              "PH",
+              "PL",
+              "PS",
+              "PT",
+              "QA",
+              "RO",
+              "RS",
+              "RU",
+              "SA",
+              "SE",
+              "SG",
+              "SI",
+              "SK",
+              "SM",
+              "TH",
+              "TR",
+              "TW",
+              "UA",
+              "US",
+              "UY",
+              "VA",
+              "VN",
+              "ZA"
+            ]
+          }
+        },
+        "dataVersion": {
+          "roads": "2026-11-08",
+          "addresses": "2026-10-31",
+          "rules": "2026-11-08"
+        },
+        "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+        "warnings": []
+      }
+    }
+  }
+}

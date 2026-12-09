@@ -1,0 +1,56 @@
+{
+  "name": "@mapmira/mcp",
+  "version": "0.1.0",
+  "description": "Model Context Protocol server for the Mapmira map API: snap GPS traces to roads, road attributes and speed limits, routing, geocoding and static map images.",
+  "mcpName": "com.mapmira/mapmira",
+  "private": false,
+  "type": "module",
+  "bin": {
+    "mapmira-mcp": "src/index.js"
+  },
+  "exports": {
+    ".": "./src/server.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "generate": "node scripts/generate-tools.mjs",
+    "start": "node src/index.js",
+    "test": "node --test",
+    "prepublishOnly": "node scripts/check-publish.mjs && npm test"
+  },
+  "keywords": [
+    "mcp",
+    "model context protocol",
+    "mapmira",
+    "map matching",
+    "snap to roads",
+    "routing",
+    "geocoding",
+    "speed limits",
+    "static maps"
+  ],
+  "homepage": "https://mapmira.com/docs/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/plancodestudio/mapmira.git",
+    "directory": "packages/mcp-server"
+  },
+  "license": "MIT",
+  "author": "Plan and Code Studio <support@mapmira.com> (https://mapmira.com)",
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@mapmira/client": "file:../client-js",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  }
+}

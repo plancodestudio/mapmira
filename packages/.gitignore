@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.tgz
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.venv/
+.env*
+
+# Example outputs
+examples/*/matched.geojson
+examples/*/trip.png

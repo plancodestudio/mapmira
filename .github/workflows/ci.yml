@@ -1,0 +1,40 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  js:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: Client
+        working-directory: packages/client-js
+        run: npm ci && npm test
+      - name: MCP server
+        working-directory: packages/mcp-server
+        run: npm ci && npm test
+      - name: Examples
+        run: |
+          for d in gps-csv-snap trip-speed-limits static-trip-report; do
+            (cd packages/examples/$d && npm ci && npm test)
+          done
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.9", "3.13"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - working-directory: packages/client-python
+        run: |
+          python -m pip install httpx
+          python -m unittest discover -s tests
