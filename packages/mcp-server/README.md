@@ -70,7 +70,7 @@ You need a Mapmira secret API key (`sk_...`). The server reads it from `MAPMIRA_
 claude mcp add mapmira --env MAPMIRA_API_KEY=YOUR_API_KEY -- npx -y @mapmira/mcp
 ```
 
-Before the package is on npm, point the config at a local checkout instead: `"command": "node", "args": ["/path/to/packages/mcp-server/src/index.js"]` (run `npm install` there first).
+To run a local checkout instead of the npm package: `"command": "node", "args": ["/path/to/packages/mcp-server/src/index.js"]` (run `npm install` there first).
 
 `MAPMIRA_BASE_URL` overrides the API address (default `https://api.mapmira.com`).
 
@@ -94,7 +94,7 @@ npm test           # in-process MCP client, mocked fetch, no network
 
 ## MCP Registry
 
-`server.json` describes the server for the [official MCP Registry](https://modelcontextprotocol.io/registry/quickstart), and `mcpName` in `package.json` must equal its `name`. The name `io.github.mapmira/mcp` assumes GitHub authentication with a GitHub organization or account named `mapmira`: the namespace must match the GitHub owner that publishes it. If the owner is different, change `name` and `mcpName` together. With DNS authentication on mapmira.com the name can be `com.mapmira/mcp` instead.
+`server.json` describes this package for the [official MCP Registry](https://modelcontextprotocol.io/registry/quickstart), where Mapmira is listed as `com.mapmira/mapmira` (DNS authentication on mapmira.com) together with the hosted server `https://api.mapmira.com/mcp`. `mcpName` in `package.json` must equal that name.
 
 ## License
 
