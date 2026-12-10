@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://mapmira.com/brand/mapmira-mark-1024.png" width="96" height="96" alt="Mapmira">
+</p>
+
 # Mapmira examples
 
 Small Node.js projects that use [`@mapmira/client`](../client-js). Each reads `MAPMIRA_API_KEY` from the environment and ships a `sample.csv` of 12 generated GPS points on Straße des 17. Juni, Berlin (synthetic, not recorded data).

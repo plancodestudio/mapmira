@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://mapmira.com/brand/mapmira-mark-1024.png" width="96" height="96" alt="Mapmira">
+</p>
+
 # mapmira
 
 Python client for the [Mapmira](https://mapmira.com/docs/) map API: map matching (snap to roads), road attributes and speed limits along a GPS trace, nearest road, routing, route matrix, isochrones, route optimization, address search, reverse geocoding, nearby places and static map images.

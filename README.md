@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://mapmira.com/brand/mapmira-mark-1024.png" width="96" height="96" alt="Mapmira">
+</p>
+
 # Mapmira
 
 Mapmira is a map API: geocoding, reverse geocoding and address autocomplete, routing (directions, distance matrix, isochrones, route optimization), map matching (snap to roads, road attributes, speed limits) and static map images, worldwide. Every account has a free monthly allowance, commercial use included, and no card is needed to sign up.

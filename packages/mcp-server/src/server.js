@@ -8,13 +8,22 @@ const require = createRequire(import.meta.url);
 const { version } = require('../package.json');
 const { schemas } = require('./tool-schemas.json');
 
+/** Server icons (MCP 2025-11-25 Implementation.icons), served by the Mapmira website. */
+export const ICONS = [
+  { src: 'https://mapmira.com/brand/mapmira-icon.svg', mimeType: 'image/svg+xml', sizes: ['any'] },
+  { src: 'https://mapmira.com/brand/mapmira-mark-1024.png', mimeType: 'image/png', sizes: ['1024x1024'] },
+];
+
 /**
  * Creates the Mapmira MCP server (not yet connected to a transport).
  * @param {{ apiKey?: string, baseUrl?: string, fetch?: typeof fetch }} [options]
  *   apiKey defaults to MAPMIRA_API_KEY; without one the tools answer with an error.
  */
 export function createServer({ apiKey = process.env.MAPMIRA_API_KEY, baseUrl = process.env.MAPMIRA_BASE_URL, fetch } = {}) {
-  const server = new McpServer({ name: 'mapmira', title: 'Mapmira', version }, { instructions: INSTRUCTIONS });
+  const server = new McpServer(
+    { name: 'mapmira', title: 'Mapmira', version, websiteUrl: 'https://mapmira.com/docs/', icons: ICONS },
+    { instructions: INSTRUCTIONS },
+  );
   let client;
   const mapmira = () => (client ??= new Mapmira({ apiKey, baseUrl, fetch }));
 

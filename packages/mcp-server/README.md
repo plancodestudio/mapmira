@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://mapmira.com/brand/mapmira-mark-1024.png" width="96" height="96" alt="Mapmira">
+</p>
+
 # @mapmira/mcp
 
 [Model Context Protocol](https://modelcontextprotocol.io) server for the [Mapmira](https://mapmira.com/docs/) map API. It lets AI assistants snap GPS traces to roads, read the roads and speed limits along a trace, route, geocode and draw map images.

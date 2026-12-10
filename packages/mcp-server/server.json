@@ -4,18 +4,30 @@
   "title": "Mapmira",
   "description": "Snap GPS traces to roads, road speed limits, routing, geocoding and static maps from OpenStreetMap.",
   "websiteUrl": "https://mapmira.com/docs/",
+  "icons": [
+    {
+      "src": "https://mapmira.com/brand/mapmira-icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    },
+    {
+      "src": "https://mapmira.com/brand/mapmira-mark-1024.png",
+      "mimeType": "image/png",
+      "sizes": ["1024x1024"]
+    }
+  ],
   "repository": {
     "url": "https://github.com/plancodestudio/mapmira",
     "source": "github",
     "subfolder": "packages/mcp-server"
   },
-  "version": "0.1.1",
+  "version": "0.1.2",
   "packages": [
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "@mapmira/mcp",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
-import { createServer } from '../src/server.js';
+import { createServer, ICONS } from '../src/server.js';
 import { TOOLS } from '../src/tools.js';
 
 const examples = JSON.parse(readFileSync(new URL('./fixtures/examples.json', import.meta.url), 'utf8'));
@@ -25,6 +25,18 @@ async function connect(answer, options = {}) {
   return { client, calls };
 }
 const json = (status, body, headers = {}) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', ...headers } });
+
+test('serverInfo names the server and carries the Mapmira icons', async () => {
+  const { client } = await connect(() => json(200, {}));
+  const info = client.getServerVersion();
+  assert.equal(info.name, 'mapmira');
+  assert.equal(info.version, pkg.version);
+  assert.equal(info.websiteUrl, 'https://mapmira.com/docs/');
+  assert.deepEqual(info.icons, [
+    { src: 'https://mapmira.com/brand/mapmira-icon.svg', mimeType: 'image/svg+xml', sizes: ['any'] },
+    { src: 'https://mapmira.com/brand/mapmira-mark-1024.png', mimeType: 'image/png', sizes: ['1024x1024'] },
+  ]);
+});
 
 test('lists one tool per main operation, with contract input schemas', async () => {
   const { client } = await connect(() => json(200, {}));
@@ -116,4 +128,5 @@ test('server.json matches package.json for the MCP Registry', () => {
   assert.equal(serverJson.packages[0].identifier, pkg.name);
   assert.equal(serverJson.packages[0].version, pkg.version);
   assert.ok(serverJson.description.length <= 100);
+  assert.deepEqual(serverJson.icons, ICONS);
 });
