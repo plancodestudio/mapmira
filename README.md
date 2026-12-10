@@ -40,6 +40,10 @@ with Mapmira("YOUR_API_KEY") as client:
 
 Remote MCP server, nothing to install: `https://api.mapmira.com/mcp` (Streamable HTTP, header `Authorization: Bearer YOUR_API_KEY`). It is listed in the official MCP Registry as `com.mapmira/mapmira`.
 
+[![plancodestudio/mapmira MCP server](https://glama.ai/mcp/servers/plancodestudio/mapmira/badges/score.svg)](https://glama.ai/mcp/servers/plancodestudio/mapmira)
+
+On [Glama](https://glama.ai/mcp/servers/plancodestudio/mapmira) you can browse the tools, check their quality score and try the server online with the [MCP Inspector](https://glama.ai/mcp/inspector) before installing it. The hosted server has its own page: [Mapmira MCP connector](https://glama.ai/mcp/connectors/com.mapmira/mapmira).
+
 ```bash
 claude mcp add --transport http mapmira https://api.mapmira.com/mcp --header "Authorization: Bearer YOUR_API_KEY"
 codex mcp add mapmira --url https://api.mapmira.com/mcp --bearer-token-env-var MAPMIRA_API_KEY

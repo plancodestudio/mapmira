@@ -4,6 +4,10 @@
 
 It runs locally over stdio and calls the API with your key from `MAPMIRA_API_KEY`.
 
+[![plancodestudio/mapmira MCP server](https://glama.ai/mcp/servers/plancodestudio/mapmira/badges/score.svg)](https://glama.ai/mcp/servers/plancodestudio/mapmira)
+
+On [Glama](https://glama.ai/mcp/servers/plancodestudio/mapmira) you can browse the tools, check their quality score and try the server online with the [MCP Inspector](https://glama.ai/mcp/inspector) before installing it.
+
 ## Tools
 
 | Tool | API operation |
