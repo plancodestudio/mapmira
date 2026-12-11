@@ -44,6 +44,8 @@ with Mapmira("YOUR_API_KEY") as client:
 
 Remote MCP server, nothing to install: `https://api.mapmira.com/mcp` (Streamable HTTP, header `Authorization: Bearer YOUR_API_KEY`). It is listed in the official MCP Registry as `com.mapmira/mapmira`.
 
+Local (stdio) server from npm, for Claude Desktop, Cursor, Cline and other MCP clients: `npx -y @mapmira/mcp` with `MAPMIRA_API_KEY` set ([packages/mcp-server](packages/mcp-server)). Agents that install it themselves can follow [llms-install.md](llms-install.md).
+
 [![plancodestudio/mapmira MCP server](https://glama.ai/mcp/servers/plancodestudio/mapmira/badges/score.svg)](https://glama.ai/mcp/servers/plancodestudio/mapmira)
 
 On [Glama](https://glama.ai/mcp/servers/plancodestudio/mapmira) you can browse the tools, check their quality score and try the server online with the [MCP Inspector](https://glama.ai/mcp/inspector) before installing it. The hosted server has its own page: [Mapmira MCP connector](https://glama.ai/mcp/connectors/com.mapmira/mapmira).

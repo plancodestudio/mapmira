@@ -74,6 +74,10 @@ You need a Mapmira secret API key (`sk_...`). The server reads it from `MAPMIRA_
 claude mcp add mapmira --env MAPMIRA_API_KEY=YOUR_API_KEY -- npx -y @mapmira/mcp
 ```
 
+### Cline
+
+Cline → MCP Servers → Configure → `cline_mcp_settings.json`, the same entry as above (`npx -y @mapmira/mcp` with `MAPMIRA_API_KEY` in `env`). Agents installing the server can follow [llms-install.md](https://github.com/plancodestudio/mapmira/blob/main/llms-install.md); no checkout or build is needed.
+
 To run a local checkout instead of the npm package: `"command": "node", "args": ["/path/to/packages/mcp-server/src/index.js"]` (run `npm install` there first).
 
 `MAPMIRA_BASE_URL` overrides the API address (default `https://api.mapmira.com`).
